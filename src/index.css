@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  color-scheme: dark;
+
+  /* Orbit Dark Mode (Default) */
+  --bg-canvas: #0B0D13;
+  --bg-surface: #121620;
+  --bg-surface-hover: #181E2B;
+  --grid-line: rgba(232, 236, 244, 0.045);
+  --border-subtle: rgba(232, 236, 244, 0.10);
+  --border-strong: rgba(232, 185, 73, 0.45);
+  --text-primary: #ECEFF4;
+  --text-soft-primary: rgba(236, 239, 244, 0.72);
+  --text-secondary: #9AA4B2;
+  --text-muted: #647082;
+  --accent-gold: #E8B949;
+  --accent-ink: #4C7CF0;
+
+  /* Derived surface helpers */
+  --nav-backdrop: rgba(11, 13, 19, 0.84);
+  --drawer-backdrop: rgba(7, 9, 14, 0.72);
+  --gold-wash: rgba(232, 185, 73, 0.10);
+  --ink-wash: rgba(76, 124, 240, 0.12);
+  --cta-primary-bg: #ECEFF4;
+  --cta-primary-text: #0B0D13;
+  --cta-primary-hover: #E8B949;
+  --heatmap-0: #161B26;
+  --heatmap-1: rgba(232, 185, 73, 0.22);
+  --heatmap-2: rgba(232, 185, 73, 0.45);
+  --heatmap-3: rgba(232, 185, 73, 0.72);
+  --heatmap-4: #E8B949;
+}
+
+[data-theme="sketch"] {
+  color-scheme: light;
+
+  /* Sketch Light Mode ("Pondy Paper") */
+  --bg-canvas: #F4F0E6;
+  --bg-surface: #FAF7F0;
+  --bg-surface-hover: #EFE9DB;
+  --grid-line: rgba(28, 30, 36, 0.06);
+  --border-subtle: rgba(28, 30, 36, 0.12);
+  --border-strong: rgba(28, 30, 36, 0.35);
+  --text-primary: #1A1D24;
+  --text-soft-primary: rgba(26, 29, 36, 0.72);
+  --text-secondary: #4E5563;
+  --text-muted: #7A8291;
+  --accent-gold: #B8861B;
+  --accent-ink: #2653C2;
+
+  /* Derived surface helpers */
+  --nav-backdrop: rgba(244, 240, 230, 0.88);
+  --drawer-backdrop: rgba(26, 29, 36, 0.38);
+  --gold-wash: rgba(184, 134, 27, 0.10);
+  --ink-wash: rgba(38, 83, 194, 0.10);
+  --cta-primary-bg: #1A1D24;
+  --cta-primary-text: #FAF7F0;
+  --cta-primary-hover: #B8861B;
+  --heatmap-0: #EAE4D6;
+  --heatmap-1: rgba(184, 134, 27, 0.22);
+  --heatmap-2: rgba(184, 134, 27, 0.45);
+  --heatmap-3: rgba(184, 134, 27, 0.72);
+  --heatmap-4: #B8861B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 240ms ease, color 240ms ease;
+    overflow-x: clip;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--gold-wash);
+    color: var(--text-primary);
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-proof-strip {
+  background-color: color-mix(in srgb, var(--bg-surface) 70%, transparent);
+}
+
+@media (min-width: 1024px) {
+  .hero-proof-strip {
+    background-color: transparent;
+  }
+}
+
+/* 32px x 32px Artist Proportion Grid */
+.proportion-grid-bg {
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: top center;
+}
+
+/* Orbit Dark star dots */
+.orbit-star-dot {
+  animation: starTwinkle var(--star-duration, 7s) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.orbit-star-drift {
+  animation: starDrift 46s linear infinite;
+  will-change: transform;
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: var(--star-min-opacity, 0.18);
+    transform: scale(1);
+  }
+  50% {
+    opacity: var(--star-max-opacity, 0.65);
+    transform: scale(1.18);
+  }
+}
+
+@keyframes starDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-10px, 8px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Hero Silhouette Duotone Treatments (DESIGN_SPEC.md §4 + Part A Polish) */
+.hero-silhouette-frame {
+  background-color: #0B0D13;
+}
+
+[data-theme="sketch"] .hero-silhouette-frame {
+  background-color: #F4F0E6;
+}
+
+.hero-silhouette-img {
+  filter: grayscale(100%) contrast(1.28) brightness(0.56);
+  transition: filter 280ms ease;
+}
+
+[data-theme="sketch"] .hero-silhouette-img {
+  filter: grayscale(100%) contrast(1.32) brightness(0.96);
+  mix-blend-mode: multiply;
+}
+
+/* Overlay Layer 1: Warm Observatory Tint (muted amber-gold + deep midnight blue) */
+.hero-silhouette-observatory-tint {
+  background: radial-gradient(
+    circle at 54% 48%,
+    rgba(232, 185, 73, 0.28) 0%,
+    rgba(76, 124, 240, 0.12) 48%,
+    rgba(11, 13, 19, 0.78) 100%
+  );
+  mix-blend-mode: hard-light;
+  opacity: 0.72;
+  transition: opacity 240ms ease;
+}
+
+.hero-silhouette-observatory-color {
+  background: radial-gradient(
+    circle at 54% 48%,
+    rgba(232, 185, 73, 0.34) 0%,
+    rgba(76, 124, 240, 0.22) 52%,
+    rgba(11, 13, 19, 0.82) 100%
+  );
+  mix-blend-mode: color;
+  opacity: 0.9;
+  transition: opacity 240ms ease;
+}
+
+[data-theme="sketch"] .hero-silhouette-observatory-tint,
+[data-theme="sketch"] .hero-silhouette-observatory-color {
+  opacity: 0;
+}
+
+/* Overlay Layer 2: Edge Vignette + Fine Film Grain */
+.hero-silhouette-vignette {
+  box-shadow: inset 0 0 48px rgba(11, 13, 19, 0.85);
+  transition: box-shadow 240ms ease, opacity 240ms ease;
+}
+
+[data-theme="sketch"] .hero-silhouette-vignette {
+  box-shadow: inset 0 0 36px rgba(244, 240, 230, 0.55);
+}
+
+.hero-silhouette-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+[data-theme="sketch"] .hero-silhouette-grain {
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+}
+
+/* Subtle warm paper vignette in Sketch Light mode */
+.hero-silhouette-paper-wash {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(244, 240, 230, 0.45) 100%
+  );
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+[data-theme="sketch"] .hero-silhouette-paper-wash {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orbit-star-dot,
+  .orbit-star-drift {
+    animation: none !important;
+  }
+}
