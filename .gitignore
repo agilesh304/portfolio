@@ -1,0 +1,22 @@
+# Dependencies & Build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Cloudflare Wrangler
+.wrangler/
+
+# Environment
+.env
+.env.*
+
+# Logs & Temp
+*.log
+npm-debug.log*
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

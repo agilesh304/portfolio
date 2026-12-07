@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0B0D13"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="#ECEFF4" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- Subtle constellation dots -->
+  <circle cx="15" cy="17" r="1.4" fill="#ECEFF4" fill-opacity="0.45"/>
+  <circle cx="49" cy="48" r="1.3" fill="#4C7CF0" fill-opacity="0.7"/>
+  <circle cx="17" cy="47" r="1.2" fill="#E8B949" fill-opacity="0.55"/>
+
+  <!-- Geometric "A" mark -->
+  <path d="M21 47L32 18L43 47" stroke="#ECEFF4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25.2 37.5H38.8" stroke="#ECEFF4" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- 4-point gold star accent -->
+  <path d="M47 13L48.4 17.6L53 19L48.4 20.4L47 25L45.6 20.4L41 19L45.6 17.6Z" fill="#E8B949"/>
+</svg>
