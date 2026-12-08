@@ -73,8 +73,8 @@ export function SketchLightbox({
 
           {/* Top Bar */}
           <div className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9AA4B2]">
-              SKETCHBOOK //{' '}
+            <span className="font-mono text-[11px] tracking-[0.08em] text-[#9AA4B2]">
+              Sketchbook ·{' '}
               <span className="text-[#E8B949]">
                 {current.indexLabel} / 0{pieces.length}
               </span>

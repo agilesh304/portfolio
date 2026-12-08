@@ -112,10 +112,10 @@ export function SketchbookSection({ theme, onSelectSketch }: SketchbookSectionPr
           {/* Right 7 Cols: Editorial Quote & Context */}
           <div className="flex min-w-0 flex-col items-start lg:col-span-7">
             <span
-              className="font-mono text-[10px] font-medium uppercase tracking-[0.14em]"
+              className="font-mono text-[11px] font-medium tracking-[0.04em]"
               style={{ color: 'var(--accent-gold)' }}
             >
-              FEATURED STUDY // GRAPHITE ON GRID PAPER
+              Featured Study · Graphite on Grid Paper
             </span>
 
             <blockquote className="mt-4 space-y-3">

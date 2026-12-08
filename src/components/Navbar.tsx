@@ -24,27 +24,16 @@ export function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: NavbarPro
       }}
     >
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 md:h-16">
-        {/* Left: Brand mark + live Pondicherry coordinates (hidden below md) */}
+        {/* Left: Clean brand wordmark */}
         <a
           href="#top"
-          className="group flex items-baseline gap-3 whitespace-nowrap rounded-sm"
+          className="group flex items-baseline whitespace-nowrap rounded-sm"
         >
           <span
             className="font-display text-sm font-semibold tracking-[0.06em] sm:text-[15px]"
             style={{ color: 'var(--text-primary)' }}
           >
             AGILESH S
-          </span>
-          <span
-            aria-hidden="true"
-            className="hidden h-1 w-1 rounded-full md:inline-block"
-            style={{ backgroundColor: 'var(--accent-gold)', transform: 'translateY(-2px)' }}
-          />
-          <span
-            className="hidden font-mono text-[11px] tracking-[0.08em] md:inline-block"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            11.94°N · 79.80°E
           </span>
         </a>
 

@@ -131,13 +131,13 @@ export function CommandPalette({
         action: () => jumpTo('#sketchbook'),
       },
       {
-        id: 'nav-signal',
+        id: 'nav-contact',
         group: 'Navigate',
-        label: '05 · Signal / Footer',
+        label: '05 · Contact',
         hint: 'Jump',
-        keywords: 'signal footer contact clock signature',
+        keywords: 'contact footer signal email signature',
         icon: 'nav',
-        action: () => jumpTo('#signal'),
+        action: () => jumpTo('#contact'),
       },
       {
         id: 'act-email',

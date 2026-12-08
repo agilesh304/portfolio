@@ -197,10 +197,10 @@ export function GithubActivityCard() {
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
             <span
-              className="font-mono text-[11px] font-medium uppercase tracking-[0.12em]"
+              className="font-mono text-[11px] font-medium tracking-[0.04em]"
               style={{ color: 'var(--text-primary)' }}
             >
-              CODING FOOTPRINT //{' '}
+              Coding Profiles ·{' '}
               <span style={{ color: 'var(--accent-gold)' }}>@agilesh304</span>
             </span>
 

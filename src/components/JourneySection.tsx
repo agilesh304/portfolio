@@ -208,14 +208,13 @@ export function JourneySection() {
             }}
           >
             <div
-              className="border-b pb-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em]"
+              className="border-b pb-3 font-display text-sm font-semibold tracking-tight"
               style={{
                 borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
             >
-              TECHNICAL STACK //{' '}
-              <span style={{ color: 'var(--accent-gold)' }}>CAPABILITIES</span>
+              Technical Stack
             </div>
 
             {/* Mobile-only Interactive Category Filter (< md) */}
@@ -315,7 +314,7 @@ export function JourneySection() {
             </div>
           </div>
 
-          {/* Current Focus // Exploring */}
+          {/* Currently Exploring */}
           <div
             className="rounded-xl border p-4 sm:p-5"
             style={{
@@ -324,14 +323,13 @@ export function JourneySection() {
             }}
           >
             <div
-              className="border-b pb-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em]"
+              className="border-b pb-3 font-display text-sm font-semibold tracking-tight"
               style={{
                 borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
             >
-              CURRENT FOCUS //{' '}
-              <span style={{ color: 'var(--accent-gold)' }}>EXPLORING</span>
+              Currently Exploring
             </div>
 
             <ul className="mt-4 space-y-3">

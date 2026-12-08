@@ -81,10 +81,10 @@ export function SuperstarTribute({ active, onDismiss }: SuperstarTributeProps) {
           >
             <div className="font-display text-lg font-semibold tracking-tight text-[#ECEFF4] sm:text-xl">
               <span className="mr-2 text-[#E8B949]">✦</span>
-              QUIET PRESENCE. LOUD CRAFT.
+              Quiet presence. Loud craft.
             </div>
             <div className="mt-2 font-mono text-[11px] tracking-[0.06em] text-[#9AA4B2]">
-              Inspired by Superstar Rajinikanth · Puducherry → Orbit
+              Inspired by Superstar Rajinikanth
             </div>
           </motion.div>
         </motion.div>
