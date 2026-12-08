@@ -200,10 +200,10 @@ export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
 
                   <div>
                     <h4
-                      className="font-mono text-[11px] uppercase tracking-[0.12em]"
+                      className="font-mono text-[11px] font-medium tracking-[0.06em]"
                       style={{ color: 'var(--text-muted)' }}
                     >
-                      01 // OVERVIEW &amp; PROBLEM
+                      01 · Overview &amp; Problem
                     </h4>
                     <p
                       className="mt-2 text-sm leading-relaxed"
@@ -226,10 +226,10 @@ export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
                 <section aria-label="System Architecture" className="space-y-3">
                   <div>
                     <h4
-                      className="font-mono text-[11px] uppercase tracking-[0.12em]"
+                      className="font-mono text-[11px] font-medium tracking-[0.06em]"
                       style={{ color: 'var(--text-muted)' }}
                     >
-                      02 // SYSTEM ARCHITECTURE
+                      02 · System Architecture
                     </h4>
                     <p
                       className="mt-2 text-xs leading-relaxed sm:text-sm"
@@ -289,10 +289,10 @@ export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
               {showSection('evolution') && (
                 <section aria-label="Evolution and Trade-offs" className="space-y-3">
                   <h4
-                    className="font-mono text-[11px] uppercase tracking-[0.12em]"
+                    className="font-mono text-[11px] font-medium tracking-[0.06em]"
                     style={{ color: 'var(--text-muted)' }}
                   >
-                    03 // {study.evolutionTitle.toUpperCase()}
+                    03 · {study.evolutionTitle}
                   </h4>
 
                   <ul className="space-y-2.5">

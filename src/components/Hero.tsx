@@ -28,14 +28,10 @@ export function Hero({ theme, onNotify }: HeroProps) {
     active: boolean;
     x: number;
     y: number;
-    nx: number;
-    ny: number;
   }>({
     active: false,
     x: 50,
     y: 48,
-    nx: 0,
-    ny: 0,
   });
 
   useEffect(() => {
@@ -91,18 +87,12 @@ export function Hero({ theme, onNotify }: HeroProps) {
     }
     const xPct = Math.min(100, Math.max(0, ((event.clientX - rect.left) / rect.width) * 100));
     const yPct = Math.min(100, Math.max(0, ((event.clientY - rect.top) / rect.height) * 100));
-    const nx = (xPct - 50) / 50;
-    const ny = (50 - yPct) / 50;
-    setPointerSpot({ active: true, x: xPct, y: yPct, nx, ny });
+    setPointerSpot({ active: true, x: xPct, y: yPct });
   };
 
   const handlePointerLeave = () => {
-    setPointerSpot((prev) => ({ ...prev, active: false, nx: 0, ny: 0 }));
+    setPointerSpot((prev) => ({ ...prev, active: false }));
   };
-
-  const liveCoords = pointerSpot.active
-    ? `${(11.94 + pointerSpot.ny * 0.03).toFixed(3)}°N · ${(79.8 + pointerSpot.nx * 0.03).toFixed(3)}°E`
-    : '11.94°N · 79.80°E';
 
   const enterAnimation = prefersReducedMotion
     ? {}
@@ -262,21 +252,6 @@ export function Hero({ theme, onNotify }: HeroProps) {
                   className="hero-silhouette-paper-wash pointer-events-none absolute inset-0 z-20"
                 />
               </div>
-
-              {/* Minimal Editorial Viewport Footer Strip */}
-              <figcaption
-                className="flex items-center justify-between border-t px-3 py-2 font-mono text-[10px] uppercase tracking-[0.11em] sm:px-3.5 sm:py-2.5"
-                style={{
-                  borderColor: 'var(--border-subtle)',
-                  backgroundColor: 'var(--bg-surface)',
-                  color: 'var(--text-muted)',
-                }}
-              >
-                <span>FIG. 00 // PUDUCHERRY WINDOW</span>
-                <span className="tabular-nums" style={{ color: 'var(--accent-gold)' }}>
-                  {pointerSpot.active ? liveCoords : 'SILENT ORBIT'}
-                </span>
-              </figcaption>
             </figure>
           </div>
         </motion.div>

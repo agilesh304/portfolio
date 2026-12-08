@@ -94,10 +94,10 @@ export function NfcFlowWidget() {
       >
         <div className="mb-2 flex items-center justify-between gap-2">
           <span
-            className="font-mono text-[10px] uppercase tracking-[0.12em]"
+            className="font-mono text-[10px] font-medium tracking-[0.06em]"
             style={{ color: 'var(--text-muted)' }}
           >
-            NFC WORKFLOW SIMULATOR
+            Interactive Flow
           </span>
 
           <div className="flex items-center gap-1.5">

@@ -10,31 +10,9 @@ interface FooterProps {
 
 const EMAIL_ADDRESS = 'agilesh304@gmail.com';
 
-function formatPondyTime(): string {
-  try {
-    return new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-    }).format(new Date());
-  } catch {
-    return '--:--:--';
-  }
-}
-
 export function Footer({ onNotify, onTriggerTribute }: FooterProps) {
   const [copied, setCopied] = useState(false);
-  const [istTime, setIstTime] = useState<string>(formatPondyTime);
   const timerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setIstTime(formatPondyTime());
-    }, 1000);
-    return () => window.clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     return () => {
@@ -70,7 +48,7 @@ export function Footer({ onNotify, onTriggerTribute }: FooterProps) {
 
   return (
     <footer
-      id="signal"
+      id="contact"
       className="relative scroll-mt-24 border-t"
       style={{
         borderColor: 'var(--border-subtle)',
@@ -83,7 +61,7 @@ export function Footer({ onNotify, onTriggerTribute }: FooterProps) {
           <div className="min-w-0 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em]">
               <span style={{ color: 'var(--accent-gold)' }}>05 ·</span>
-              <span style={{ color: 'var(--text-primary)' }}>SIGNAL</span>
+              <span style={{ color: 'var(--text-primary)' }}>CONTACT</span>
               <span style={{ color: 'var(--text-muted)' }}>/</span>
               <span
                 className="font-tamil text-sm normal-case tracking-normal"
@@ -178,7 +156,7 @@ export function Footer({ onNotify, onTriggerTribute }: FooterProps) {
             </div>
           </div>
 
-          {/* Right: Minimal Pondicherry Telemetry Block + SignatureMark */}
+          {/* Right: Minimal Sign-Off + SignatureMark */}
           <div
             className="min-w-0 rounded-xl border p-5 lg:col-span-5"
             style={{
@@ -186,25 +164,19 @@ export function Footer({ onNotify, onTriggerTribute }: FooterProps) {
               borderColor: 'var(--border-subtle)',
             }}
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex items-center justify-between gap-4">
               <div>
                 <div
-                  className="font-mono text-[10px] uppercase tracking-[0.14em]"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  LOCAL TELEMETRY
-                </div>
-                <div
-                  className="mt-1.5 font-mono text-xs font-medium tabular-nums sm:text-[13px]"
+                  className="font-display text-sm font-medium"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  {istTime} IST · PUDUCHERRY, IN
+                  Puducherry, India
                 </div>
                 <div
-                  className="mt-1 font-mono text-[11px] tabular-nums"
-                  style={{ color: 'var(--accent-gold)' }}
+                  className="mt-1 font-mono text-[11px]"
+                  style={{ color: 'var(--text-muted)' }}
                 >
-                  11.9416° N · 79.8083° E
+                  {EMAIL_ADDRESS}
                 </div>
               </div>
 

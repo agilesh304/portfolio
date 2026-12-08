@@ -92,7 +92,7 @@ export function ConstellationIntro() {
       return;
     }
 
-    const timer = window.setTimeout(dismiss, 850);
+    const timer = window.setTimeout(dismiss, 2650);
     const handleKey = () => dismiss();
     window.addEventListener('keydown', handleKey, { once: true });
 
@@ -112,7 +112,7 @@ export function ConstellationIntro() {
         <motion.div
           initial={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -14 }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           onClick={dismiss}
           role="presentation"
           className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0D13] px-6 cursor-pointer"
@@ -130,19 +130,32 @@ export function ConstellationIntro() {
                 r={dot.gold ? 2.1 : 1.55}
                 fill={dot.gold ? '#E8B949' : '#ECEFF4'}
                 initial={{
-                  opacity: 0.18,
+                  opacity: 0.14,
                   x: dot.scatterX,
                   y: dot.scatterY,
                 }}
                 animate={{
-                  opacity: dot.gold ? 1 : 0.92,
+                  opacity: dot.gold ? [0.14, 1, 0.88, 1] : [0.14, 0.94, 0.7, 0.94],
                   x: 0,
                   y: 0,
                 }}
                 transition={{
-                  duration: 0.42,
-                  delay: (idx % 7) * 0.015,
-                  ease: [0.22, 1, 0.36, 1],
+                  x: {
+                    duration: 0.55,
+                    delay: (idx % 7) * 0.015,
+                    ease: [0.22, 1, 0.36, 1],
+                  },
+                  y: {
+                    duration: 0.55,
+                    delay: (idx % 7) * 0.015,
+                    ease: [0.22, 1, 0.36, 1],
+                  },
+                  opacity: {
+                    duration: 2.55,
+                    delay: (idx % 7) * 0.015,
+                    times: [0, 0.25, 0.65, 1],
+                    ease: 'easeInOut',
+                  },
                 }}
               />
             ))}
@@ -152,19 +165,26 @@ export function ConstellationIntro() {
               d="M 247 8 L 248.4 12.6 L 253 14 L 248.4 15.4 L 247 20 L 245.6 15.4 L 241 14 L 245.6 12.6 Z"
               fill="#E8B949"
               initial={{ opacity: 0, scale: 0.4 }}
-              animate={{ opacity: [0, 1, 0.85], scale: [0.4, 1.15, 1] }}
-              transition={{ duration: 0.5, delay: 0.25 }}
+              animate={{
+                opacity: [0, 1, 0.72, 1],
+                scale: [0.4, 1.15, 0.96, 1],
+              }}
+              transition={{
+                duration: 2.2,
+                delay: 0.32,
+                times: [0, 0.2, 0.6, 1],
+              }}
               style={{ transformOrigin: '247px 14px' }}
             />
           </svg>
 
           <motion.span
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.55 }}
-            transition={{ duration: 0.3, delay: 0.2 }}
-            className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#9AA4B2]"
+            animate={{ opacity: 0.45 }}
+            transition={{ duration: 0.4, delay: 0.45 }}
+            className="mt-5 font-mono text-[10px] tracking-[0.14em] text-[#9AA4B2]"
           >
-            SILENT ORBIT · 11.94°N 79.80°E
+            Tap anywhere to skip
           </motion.span>
         </motion.div>
       )}
