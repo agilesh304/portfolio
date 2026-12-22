@@ -4,10 +4,11 @@ _Last updated: 2026-12-22. Update this file at the end of every session. This re
 
 ## Current production state
 
-- https://agilesh-portfolio.pages.dev serves the 2026-12-22 build (`1205e71` plus docs).
+- https://agilesh-portfolio.pages.dev serves the 2026-12-22 build (`55e907d` plus docs).
 - Shipped Work: MVIT World and MVIT CODE as mirrored flagship cards, then NFC Menu and NEET Pace as compact cards.
 - **The resume is hidden** everywhere until a new version is ready.
 - `main` history was rewritten on 2026-12-22 to drop old asset files. Clones made before then should be deleted and cloned again, not pulled or pushed.
+- The social card (`public/og-card.png`, 1200x630) shows MVIT World, MVIT CODE, B.Tech AI & ML and 8.86 CGPA, with no coordinates. It keeps the same URL, so LinkedIn, X and WhatsApp may show the old picture until they refetch the page.
 
 ## Turn the resume back on
 
@@ -20,6 +21,7 @@ That one value brings back the navbar button (desktop and mobile), the footer bu
 
 | Date | Commit | Change |
 | --- | --- | --- |
+| 2026-12-22 | `55e907d` | Social card redrawn: MVIT World added, coordinates removed |
 | 2026-12-22 | `1205e71` | MVIT World and NEET Pace added, campus map, smaller images, contrast, focus handling, resume hidden |
 | 2026-12-08 | `7a73872` | Resume PDF no longer cached as immutable |
 | 2026-12-08 | `c0801d8` | Longer constellation intro, telemetry clutter removed |
@@ -66,12 +68,10 @@ Section 01 at 375px is about 2,470px tall.
 
 ## Open polish
 
-- `public/og-card.png` still shows coordinates, which the guardrails rule out, and does not mention MVIT World.
 - The GitHub heatmap makes every day a Tab stop when it loads.
 - The case study links for MVIT CODE and NFC Menu go to the GitHub profile, not to a project repo.
 
 ## Next steps
 
 1. New resume PDF, then turn it back on (above).
-2. Redraw the social card.
-3. When the MVIT World global scorecard works in production, add it to the card and case study.
+2. When the MVIT World global scorecard works in production, add it to the card and case study.
