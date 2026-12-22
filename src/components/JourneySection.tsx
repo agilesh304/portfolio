@@ -8,28 +8,30 @@ import {
 import { GithubActivityCard } from './GithubActivityCard';
 import { SectionHeader } from './SectionHeader';
 
-type MobileStackFilter = 'All' | 'Lang' | 'ML & Data' | 'Web' | 'DB' | 'Tools';
+type MobileStackFilter = 'All' | 'Core' | 'ML & Data' | 'Product' | 'Shipped';
 
 const MOBILE_STACK_FILTERS: { id: MobileStackFilter; label: string; categoryLabel?: string }[] = [
   { id: 'All', label: 'All' },
-  { id: 'Lang', label: 'Languages', categoryLabel: 'LANGUAGES' },
+  { id: 'Core', label: 'Core', categoryLabel: 'CORE LANGUAGES' },
   { id: 'ML & Data', label: 'ML & Data', categoryLabel: 'ML & DATA' },
-  { id: 'Web', label: 'Web & 3D', categoryLabel: 'WEB, 3D & EDGE' },
-  { id: 'DB', label: 'DB', categoryLabel: 'DATABASES' },
-  { id: 'Tools', label: 'Tools', categoryLabel: 'TOOLS & WORKFLOW' },
+  {
+    id: 'Product',
+    label: 'Product & AI Dev',
+    categoryLabel: 'PRODUCT & AI-ASSISTED DEV (VIBE CODING)',
+  },
+  { id: 'Shipped', label: 'Shipped', categoryLabel: 'SHIPPED STACK (AI-ASSISTED)' },
 ];
 
 export function JourneySection() {
   const [showAllMilestones, setShowAllMilestones] = useState(false);
   const [mobileStackFilter, setMobileStackFilter] = useState<MobileStackFilter>('ML & Data');
 
-  const mobileStackItems = useMemo(() => {
+  const mobileStackCategories = useMemo(() => {
     if (mobileStackFilter === 'All') {
-      return TECH_STACK.flatMap((cat) => cat.items);
+      return TECH_STACK;
     }
     const filterDef = MOBILE_STACK_FILTERS.find((f) => f.id === mobileStackFilter);
-    const category = TECH_STACK.find((cat) => cat.label === filterDef?.categoryLabel);
-    return category ? category.items : [];
+    return TECH_STACK.filter((cat) => cat.label === filterDef?.categoryLabel);
   }, [mobileStackFilter]);
 
   return (
@@ -41,7 +43,7 @@ export function JourneySection() {
         index="03"
         title="JOURNEY & STACK"
         tamilTitle="பயணம்"
-        note="Verified milestones, core engineering stack & coding footprint."
+        note="Verified milestones, tech stack & coding footprint."
       />
 
       {/* Top Row: 12-Column Split (7 cols Timeline + Certs | 5 cols Tech Stack + Current Focus) */}
@@ -249,26 +251,40 @@ export function JourneySection() {
                 })}
               </div>
 
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {mobileStackItems.map((item) => (
-                  <span
-                    key={item.name}
-                    className="rounded-sm border px-2.5 py-1 font-mono text-[11px]"
-                    style={{
-                      backgroundColor: 'var(--bg-canvas)',
-                      borderColor: item.core
-                        ? 'var(--border-strong)'
-                        : 'var(--border-subtle)',
-                      color: item.core ? 'var(--text-primary)' : 'var(--text-secondary)',
-                    }}
-                  >
-                    {item.name}
-                  </span>
+              <div className="mt-3 space-y-4">
+                {mobileStackCategories.map((category) => (
+                  <div key={category.label}>
+                    <div
+                      className="mb-2 font-mono text-[10px] uppercase tracking-[0.12em]"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {category.label}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {category.items.map((item) => (
+                        <span
+                          key={item.name}
+                          className="rounded-sm border px-2.5 py-1 font-mono text-[11px]"
+                          style={{
+                            backgroundColor: 'var(--bg-canvas)',
+                            borderColor: item.core
+                              ? 'var(--border-strong)'
+                              : 'var(--border-subtle)',
+                            color: item.core
+                              ? 'var(--text-primary)'
+                              : 'var(--text-secondary)',
+                          }}
+                        >
+                          {item.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
 
-            {/* Desktop Full 5-Row Category Matrix (md+) */}
+            {/* Desktop Full 4-Row Category Matrix (md+) */}
             <div className="mt-4 hidden space-y-4 md:block">
               {TECH_STACK.map((category) => (
                 <div key={category.label}>
@@ -310,7 +326,7 @@ export function JourneySection() {
             >
               Focus areas:{' '}
               <span style={{ color: 'var(--text-secondary)' }}>
-                Applied AI · Data Engineering · Full-Stack Systems
+                Applied AI · Product &amp; UI/UX · AI-Assisted Development
               </span>
             </div>
           </div>

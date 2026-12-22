@@ -231,7 +231,7 @@ export const CASE_STUDIES: Record<CaseStudyId, CaseStudyContent> = {
     eyebrow: 'FLAGSHIP · LIVE 3D WORLD',
     title: 'MVIT World',
     subtitle: 'Browser-Based 3D Campus You Can Walk Around',
-    role: 'Creator & Lead Developer · with a peer dev team',
+    role: 'Creator & Product Lead · with a peer dev team',
     timeline: 'Live in production',
     overview:
       'MVIT World is a 3D replica of the Manakula Vinayagar Institute of Technology campus that opens in a browser tab. Students walk the grounds together, meet at the canteen, and challenge each other to short matches.',

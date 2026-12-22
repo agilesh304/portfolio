@@ -95,14 +95,14 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
 ];
 
+// Same four groups as the resume. `core` marks foundations, not AI-assisted tools.
 export const TECH_STACK: StackCategory[] = [
   {
-    label: 'LANGUAGES',
+    label: 'CORE LANGUAGES',
     items: [
       { name: 'Python', core: true },
-      { name: 'TypeScript', core: true },
       { name: 'SQL', core: true },
-      { name: 'Java (Learning)' },
+      { name: 'Java (Basics)' },
     ],
   },
   {
@@ -111,42 +111,33 @@ export const TECH_STACK: StackCategory[] = [
       { name: 'Scikit-learn', core: true },
       { name: 'Pandas', core: true },
       { name: 'NumPy', core: true },
-      { name: 'Random Forest' },
-      { name: 'Data Preprocessing' },
-      { name: 'Model Evaluation' },
-      { name: 'PySpark (Fundamentals)' },
+      { name: 'Random Forest', core: true },
     ],
   },
   {
-    label: 'WEB, 3D & EDGE',
+    label: 'PRODUCT & AI-ASSISTED DEV (VIBE CODING)',
     items: [
-      { name: 'React', core: true },
-      { name: 'FastAPI', core: true },
-      { name: 'Three.js', core: true },
-      { name: 'Tailwind CSS' },
-      { name: 'Cloudflare Pages / Durable Objects' },
-      { name: 'PWA' },
-      { name: 'REST APIs' },
-      { name: 'HTML / CSS' },
-    ],
-  },
-  {
-    label: 'DATABASES',
-    items: [
-      { name: 'Supabase', core: true },
-      { name: 'Firebase / Firestore' },
-      { name: 'MySQL' },
-    ],
-  },
-  {
-    label: 'TOOLS & WORKFLOW',
-    items: [
-      { name: 'Git', core: true },
-      { name: 'GitHub', core: true },
-      { name: 'VS Code' },
-      { name: 'Jupyter Notebook' },
+      { name: 'UI/UX Design' },
+      { name: 'Rapid Prototyping' },
+      { name: 'Claude Code' },
       { name: 'Cursor' },
       { name: 'Antigravity IDE' },
+      { name: 'Git' },
+      { name: 'GitHub' },
+      { name: 'Jupyter' },
+    ],
+  },
+  {
+    label: 'SHIPPED STACK (AI-ASSISTED)',
+    items: [
+      { name: 'React' },
+      { name: 'TypeScript' },
+      { name: 'Three.js' },
+      { name: 'FastAPI' },
+      { name: 'HTML / CSS' },
+      { name: 'Supabase' },
+      { name: 'Firebase' },
+      { name: 'Cloudflare Pages' },
     ],
   },
 ];

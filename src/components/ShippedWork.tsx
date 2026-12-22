@@ -359,7 +359,7 @@ export function ShippedWork({ theme, onOpenCaseStudy }: ShippedWorkProps) {
         <FlagshipCard
           title="MVIT World"
           subtitle="Browser-Based 3D Campus"
-          role="Creator & Lead Developer"
+          role="Creator & Product Lead"
           summary="A 3D replica of the MVIT campus that opens in a browser tab. Walk the grounds with other students, stop at the canteen, and challenge someone to a match. Built with a peer dev team to run on phones and low-end laptops."
           features={WORLD_FEATURES}
           stack={WORLD_STACK}
