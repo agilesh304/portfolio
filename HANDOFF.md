@@ -4,23 +4,26 @@ _Last updated: 2026-12-22. Update this file at the end of every session. This re
 
 ## Current production state
 
-- https://agilesh-portfolio.pages.dev serves the 2026-12-22 build (`55e907d` plus docs).
+- https://agilesh-portfolio.pages.dev serves the 2026-12-22 build, with the new resume.
 - Shipped Work: MVIT World and MVIT CODE as mirrored flagship cards, then NFC Menu and NEET Pace as compact cards.
-- **The resume is hidden** everywhere until a new version is ready.
+- **The resume is live** at `/assets/Agilesh_S_Resume.pdf`: navbar (desktop and mobile), footer and ⌘K.
 - `main` history was rewritten on 2026-12-22 to drop old asset files. Clones made before then should be deleted and cloned again, not pulled or pushed.
 - The social card (`public/og-card.png`, 1200x630) shows MVIT World, MVIT CODE, B.Tech AI & ML and 8.86 CGPA, with no coordinates. It keeps the same URL, so LinkedIn, X and WhatsApp may show the old picture until they refetch the page.
 
-## Turn the resume back on
+## Updating the resume
 
-1. Save the new PDF as `public/assets/Agilesh_S_Resume.pdf`. Check that it follows the guardrails in `CLAUDE.md` (no phone number).
-2. In `src/data/profile.ts`, set `RESUME_URL` to `'/assets/Agilesh_S_Resume.pdf'`.
+1. Edit the owner's Canva design and export it as a one-page A4 PDF.
+2. Check the text, every link target (including the phone link) and the PDF metadata. Canva copies the design name into the title, which browsers show in the tab, so set it to "Agilesh S - Resume".
+3. Save it as `public/assets/Agilesh_S_Resume.pdf`, then build and deploy. Browsers may keep the old PDF for up to an hour.
 
-That one value brings back the navbar button (desktop and mobile), the footer button and the ⌘K entry. Then build and deploy.
+The phone number on the resume is the owner's choice (guardrail 3 in `CLAUDE.md`). To hide the resume, set `RESUME_URL` to `null` in `src/data/profile.ts`.
+Internship dates on it come from the certificates: Shell Feb–Mar 2025, Microsoft Apr–May 2025.
 
 ## Recent changes
 
 | Date | Commit | Change |
 | --- | --- | --- |
+| 2026-12-22 | `753e846` | New one-page resume, resume buttons back on |
 | 2026-12-22 | `55e907d` | Social card redrawn: MVIT World added, coordinates removed |
 | 2026-12-22 | `1205e71` | MVIT World and NEET Pace added, campus map, smaller images, contrast, focus handling, resume hidden |
 | 2026-12-08 | `7a73872` | Resume PDF no longer cached as immutable |
@@ -73,5 +76,4 @@ Section 01 at 375px is about 2,470px tall.
 
 ## Next steps
 
-1. New resume PDF, then turn it back on (above).
-2. When the MVIT World global scorecard works in production, add it to the card and case study.
+1. When the MVIT World global scorecard works in production, add it to the card and case study.
