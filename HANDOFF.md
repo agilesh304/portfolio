@@ -1,0 +1,77 @@
+# Handoff
+
+_Last updated: 2026-12-22. Update this file at the end of every session. This repo is public: keep private details out._
+
+## Current production state
+
+- https://agilesh-portfolio.pages.dev serves the 2026-12-22 build (`1205e71` plus docs).
+- Shipped Work: MVIT World and MVIT CODE as mirrored flagship cards, then NFC Menu and NEET Pace as compact cards.
+- **The resume is hidden** everywhere until a new version is ready.
+- `main` history was rewritten on 2026-12-22 to drop old asset files. Clones made before then should be deleted and cloned again, not pulled or pushed.
+
+## Turn the resume back on
+
+1. Save the new PDF as `public/assets/Agilesh_S_Resume.pdf`. Check that it follows the guardrails in `CLAUDE.md` (no phone number).
+2. In `src/data/profile.ts`, set `RESUME_URL` to `'/assets/Agilesh_S_Resume.pdf'`.
+
+That one value brings back the navbar button (desktop and mobile), the footer button and the ⌘K entry. Then build and deploy.
+
+## Recent changes
+
+| Date | Commit | Change |
+| --- | --- | --- |
+| 2026-12-22 | `1205e71` | MVIT World and NEET Pace added, campus map, smaller images, contrast, focus handling, resume hidden |
+| 2026-12-08 | `7a73872` | Resume PDF no longer cached as immutable |
+| 2026-12-08 | `c0801d8` | Longer constellation intro, telemetry clutter removed |
+| 2026-12-08 | `4780e50` | First launch |
+
+What shipped on 2026-12-22:
+
+- **Campus map** (`CampusMapWidget.tsx`): opens as a pencil blueprint in Sketch Light and a constellation in Orbit Dark. Visitors can switch views, tap places, or open the Network diagram.
+- **Lightbox**: proportion grid toggle (button or `G`).
+- **Images**: about 18 MB down to about 1.2 MB in total, all metadata removed, new filenames.
+- **Contrast**: gold, muted and dark-theme ink text now reach 4.5:1.
+- **Overlays**: lazy-loaded. The drawer, palette and lightbox trap focus and return it on close.
+- **Small fixes**: invented NFC latency removed, "Sample Board" tab label, Gold Price stage stays in view on phones.
+- **NFC simulator** now lives in the NFC case study drawer.
+
+## Checks run (2026-12-22)
+
+1280px and 375px, in both themes, in headless Chrome: page overflow, text contrast, image loading, every preview tab, drawer, palette, lightbox (also at 375x667), focus trap and return, theme toggle, console errors. All passed.
+Not tested: real phones, Safari, Firefox, screen readers.
+
+## Verified links (2026-12-22)
+
+HTTP 200: the portfolio, MVIT World, NEET Pace, MVIT CODE, the `neet-pace`, `Gold-Price-Prediction` and `AICTE-AQI-Model-Project-Assignment` repos, CodeChef, HackerRank.
+LeetCode returned 403 to an automated request; check it in a browser. LinkedIn was not checked.
+
+## Project facts checked against source (2026-12-22)
+
+**MVIT World** (public repo `agilesh304/mvit-world`, commit `4d7196b`)
+- Shipped: Durable Object campus room designed for about 50 players, PeerJS fallback, edge-cached `/api/votes` (5 minutes), Ground League in 4v4, 2v2 and 1v1, Bench Dodge 1v1.
+- If a guest leaves a squad match, a bot takes the seat. If a player leaves a 1v1 duel, the match ends; no bot takes over.
+- Built with React Three Fiber on Three.js.
+- Installable, but there is **no service worker**, so do not call it offline-ready. Its stale-app fix is a suggestion, not shipped.
+- The global Bench Dodge scorecard was returning no rows in production (`supabase/002_nextgen.sql` pending). Recheck before claiming it.
+- Supabase presence counts players on the PeerJS fallback path; the Durable Object room is the default path.
+
+**NEET Pace** (public repo `agilesh304/neet-pace`)
+- Plain HTML, CSS and vanilla JavaScript modules, `localStorage`, cache-first service worker. **Not** React, TypeScript or Vite.
+- 72 chapters split into 227 chunks, 1-3-7-21 recall, no account or backend.
+
+## Size
+
+JS 484 kB on first load (151 kB gzip), plus about 40 kB of overlay code loaded later. React DOM and Framer Motion are most of it.
+Section 01 at 375px is about 2,470px tall.
+
+## Open polish
+
+- `public/og-card.png` still shows coordinates, which the guardrails rule out, and does not mention MVIT World.
+- The GitHub heatmap makes every day a Tab stop when it loads.
+- The case study links for MVIT CODE and NFC Menu go to the GitHub profile, not to a project repo.
+
+## Next steps
+
+1. New resume PDF, then turn it back on (above).
+2. Redraw the social card.
+3. When the MVIT World global scorecard works in production, add it to the card and case study.
