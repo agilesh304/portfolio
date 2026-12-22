@@ -3,7 +3,7 @@
 Live: https://agilesh-portfolio.pages.dev · Repo: https://github.com/agilesh304/portfolio (public)
 
 Read `HANDOFF.md` first for current state. Update it before ending any work session.
-`DESIGN_SPEC.md` is the original brief. Where it conflicts with this file (footer clock, coordinates, 0.9s intro), this file wins.
+`DESIGN_SPEC.md` is the original brief. Where it conflicts with this file (footer clock, coordinates, 0.9s intro, phone number on the resume), this file wins.
 
 ## Stack
 
@@ -69,7 +69,7 @@ Two themes. Orbit Dark is the default; Sketch Light is `data-theme="sketch"` on 
 
 1. **No AI slop.** No fake live telemetry (including invented latency or player counts), no `FIG. 00 //` HUD bars, no GPS coordinates, no ticking clocks, no purple-blue gradients, no glowing glass cards, no skill percentage bars.
 2. **No unverified claims.** Never present a roadmap idea as shipped. Check the live app or its source before writing about a project, even when a brief supplies the wording. Label sample data as sample and estimates as estimates.
-3. **No personal phone numbers** in code, metadata, commits, or files in `public/`, including PDFs.
+3. **Phone number only on the resume.** The owner chose to show it in `public/assets/Agilesh_S_Resume.pdf`. Keep it out of the site UI, code, page metadata, docs, commit messages and every other file.
 4. **Human commits.** Short, natural, accurate messages.
 5. **Stay light.** No Three.js or WebGL here. Previews are SVG, CSS and React.
 
