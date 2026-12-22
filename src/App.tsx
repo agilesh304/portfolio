@@ -1,8 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
-import { CaseStudyDrawer } from './components/CaseStudyDrawer';
-import { CommandPalette } from './components/CommandPalette';
 import { ConstellationIntro } from './components/ConstellationIntro';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -13,11 +11,38 @@ import { Navbar } from './components/Navbar';
 import { OrbitBackdrop } from './components/OrbitBackdrop';
 import { ShippedWork } from './components/ShippedWork';
 import { SketchbookSection } from './components/SketchbookSection';
-import { SketchLightbox } from './components/SketchLightbox';
-import { SuperstarTribute } from './components/SuperstarTribute';
-import { CASE_STUDIES } from './data/projects';
+import { CASE_STUDIES, type CaseStudyId } from './data/projects';
 import { SKETCH_PIECES } from './data/sketches';
+import { lazyOverlay } from './lazyOverlay';
 import type { ThemeMode } from './types/theme';
+
+const drawerOverlay = lazyOverlay(() =>
+  import('./components/CaseStudyDrawer').then((m) => m.CaseStudyDrawer),
+);
+const paletteOverlay = lazyOverlay(() =>
+  import('./components/CommandPalette').then((m) => m.CommandPalette),
+);
+const lightboxOverlay = lazyOverlay(() =>
+  import('./components/SketchLightbox').then((m) => m.SketchLightbox),
+);
+const tributeOverlay = lazyOverlay(() =>
+  import('./components/SuperstarTribute').then((m) => m.SuperstarTribute),
+);
+const OVERLAYS = [drawerOverlay, paletteOverlay, lightboxOverlay, tributeOverlay];
+
+const CaseStudyDrawer = drawerOverlay.Component;
+const CommandPalette = paletteOverlay.Component;
+const SketchLightbox = lightboxOverlay.Component;
+const SuperstarTribute = tributeOverlay.Component;
+
+/** True from the first time a value turns on, so an overlay stays mounted for its closing animation */
+function useEverOpened(open: boolean): boolean {
+  const [opened, setOpened] = useState(open);
+  if (open && !opened) {
+    setOpened(true);
+  }
+  return opened || open;
+}
 
 const THEME_STORAGE_KEY = 'silent-orbit-theme';
 const EMAIL_ADDRESS = 'agilesh304@gmail.com';
@@ -38,13 +63,22 @@ function getInitialTheme(): ThemeMode {
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [activeCaseStudyId, setActiveCaseStudyId] = useState<'mvit-code' | 'nfc-menu' | null>(
-    null,
-  );
+  const [activeCaseStudyId, setActiveCaseStudyId] = useState<CaseStudyId | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [tributeActive, setTributeActive] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
+
+  const drawerMounted = useEverOpened(activeCaseStudyId !== null);
+  const lightboxMounted = useEverOpened(lightboxIndex !== null);
+  const paletteMounted = useEverOpened(paletteOpen);
+  const tributeMounted = useEverOpened(tributeActive);
+
+  // Fetch the overlay code once the page has settled, so the first open is instant
+  useEffect(() => {
+    const timer = window.setTimeout(() => OVERLAYS.forEach((overlay) => overlay.preload()), 3500);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -110,6 +144,8 @@ export function App() {
     setTheme((prev) => (prev === 'orbit' ? 'sketch' : 'orbit'));
   }, []);
 
+  const handleCloseCaseStudy = useCallback(() => setActiveCaseStudyId(null), []);
+
   const activeCaseStudy = activeCaseStudyId ? CASE_STUDIES[activeCaseStudyId] : null;
 
   return (
@@ -126,7 +162,7 @@ export function App() {
 
         <main className="w-full min-w-0 flex-1">
           <Hero theme={theme} onNotify={showNotice} />
-          <ShippedWork onOpenCaseStudy={setActiveCaseStudyId} />
+          <ShippedWork theme={theme} onOpenCaseStudy={setActiveCaseStudyId} />
           <MlLab />
           <JourneySection />
           <SketchbookSection theme={theme} onSelectSketch={setLightboxIndex} />
@@ -141,35 +177,39 @@ export function App() {
       {/* Floating Mobile Bottom Dock (< md) */}
       <MobileDock onOpenCommandPalette={() => setPaletteOpen(true)} />
 
-      {/* Case Study Slide-Over Drawer */}
-      <CaseStudyDrawer
-        study={activeCaseStudy}
-        onClose={() => setActiveCaseStudyId(null)}
-      />
-
-      {/* Sketchbook Fullscreen Lightbox */}
-      <SketchLightbox
-        pieces={SKETCH_PIECES}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onNavigate={setLightboxIndex}
-      />
-
-      {/* Interactive ⌘K Command Palette */}
-      <CommandPalette
-        open={paletteOpen}
-        theme={theme}
-        onClose={() => setPaletteOpen(false)}
-        onCopyEmail={handleCopyEmail}
-        onToggleTheme={handleToggleTheme}
-        onTriggerTribute={() => setTributeActive(true)}
-      />
-
-      {/* Subtle Rajinikanth Constellation Tribute Overlay */}
-      <SuperstarTribute
-        active={tributeActive}
-        onDismiss={() => setTributeActive(false)}
-      />
+      {/* Overlays load on demand */}
+      <Suspense fallback={null}>
+        {drawerMounted && (
+          <CaseStudyDrawer study={activeCaseStudy} onClose={handleCloseCaseStudy} />
+        )}
+      </Suspense>
+      <Suspense fallback={null}>
+        {lightboxMounted && (
+          <SketchLightbox
+            pieces={SKETCH_PIECES}
+            activeIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            onNavigate={setLightboxIndex}
+          />
+        )}
+      </Suspense>
+      <Suspense fallback={null}>
+        {paletteMounted && (
+          <CommandPalette
+            open={paletteOpen}
+            theme={theme}
+            onClose={() => setPaletteOpen(false)}
+            onCopyEmail={handleCopyEmail}
+            onToggleTheme={handleToggleTheme}
+            onTriggerTribute={() => setTributeActive(true)}
+          />
+        )}
+      </Suspense>
+      <Suspense fallback={null}>
+        {tributeMounted && (
+          <SuperstarTribute active={tributeActive} onDismiss={() => setTributeActive(false)} />
+        )}
+      </Suspense>
 
       {/* Subtle status toast */}
       <AnimatePresence>

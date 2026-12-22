@@ -14,9 +14,10 @@
   --text-primary: #ECEFF4;
   --text-soft-primary: rgba(236, 239, 244, 0.72);
   --text-secondary: #9AA4B2;
-  --text-muted: #647082;
+  --text-muted: #7A8698;
   --accent-gold: #E8B949;
-  --accent-ink: #4C7CF0;
+  --gold-fill: #E8B949;
+  --accent-ink: #5B88F3;
 
   /* Derived surface helpers */
   --nav-backdrop: rgba(11, 13, 19, 0.84);
@@ -46,8 +47,9 @@
   --text-primary: #1A1D24;
   --text-soft-primary: rgba(26, 29, 36, 0.72);
   --text-secondary: #4E5563;
-  --text-muted: #7A8291;
-  --accent-gold: #B8861B;
+  --text-muted: #5F6775;
+  --accent-gold: #7F5B0E;
+  --gold-fill: #B8861B;
   --accent-ink: #2653C2;
 
   /* Derived surface helpers */
@@ -251,6 +253,18 @@
 
 [data-theme="sketch"] .hero-silhouette-paper-wash {
   opacity: 1;
+}
+
+/* Lightbox proportion grid: square cells, eight across the drawing */
+.lightbox-proportion-grid {
+  container-type: size;
+}
+
+.lightbox-proportion-cells {
+  background-image:
+    linear-gradient(to right, rgba(76, 124, 240, 0.8) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 124, 240, 0.8) 1px, transparent 1px);
+  background-size: 12.5cqw 12.5cqw;
 }
 
 @media (prefers-reduced-motion: reduce) {

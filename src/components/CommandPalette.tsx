@@ -12,6 +12,8 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { LIVE_URLS, RESUME_FILENAME, RESUME_URL } from '../data/profile';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import type { ThemeMode } from '../types/theme';
 
 interface CommandPaletteProps {
@@ -34,6 +36,26 @@ interface CommandItem {
   isSecret?: boolean;
 }
 
+function resumeCommand(url: string, onDone: () => void): CommandItem {
+  return {
+    id: 'act-resume',
+    group: 'Actions',
+    label: 'Download Resume PDF',
+    hint: 'PDF',
+    keywords: 'download resume cv pdf',
+    icon: 'download',
+    action: () => {
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = RESUME_FILENAME;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      onDone();
+    },
+  };
+}
+
 export function CommandPalette({
   open,
   theme,
@@ -46,6 +68,9 @@ export function CommandPalette({
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  useDialogFocus(open, dialogRef, inputRef);
 
   useEffect(() => {
     if (!open) {
@@ -57,13 +82,8 @@ export function CommandPalette({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const focusTimer = window.setTimeout(() => {
-      inputRef.current?.focus();
-    }, 30);
-
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.clearTimeout(focusTimer);
     };
   }, [open]);
 
@@ -99,7 +119,7 @@ export function CommandPalette({
         group: 'Navigate',
         label: '01 · Shipped Work',
         hint: 'Jump',
-        keywords: 'shipped work projects mvit code nfc menu',
+        keywords: 'shipped work projects mvit world mvit code nfc menu neet pace',
         icon: 'nav',
         action: () => jumpTo('#work'),
       },
@@ -151,23 +171,9 @@ export function CommandPalette({
           onClose();
         },
       },
-      {
-        id: 'act-resume',
-        group: 'Actions',
-        label: 'Download Resume PDF',
-        hint: 'PDF',
-        keywords: 'download resume cv pdf',
-        icon: 'download',
-        action: () => {
-          const link = document.createElement('a');
-          link.href = '/assets/Agilesh_S_Resume.pdf';
-          link.download = 'Agilesh_S_Resume.pdf';
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          onClose();
-        },
-      },
+      ...(RESUME_URL !== null
+        ? [resumeCommand(RESUME_URL, onClose)]
+        : []),
       {
         id: 'act-theme',
         group: 'Actions',
@@ -181,13 +187,31 @@ export function CommandPalette({
         },
       },
       {
+        id: 'act-world-live',
+        group: 'Actions',
+        label: 'Open Live MVIT World',
+        hint: 'External ↗',
+        keywords: 'open live mvit world 3d campus game multiplayer threejs',
+        icon: 'external',
+        action: () => openExternal(LIVE_URLS.mvitWorld),
+      },
+      {
         id: 'act-mvit-live',
         group: 'Actions',
         label: 'Open Live MVIT CODE',
         hint: 'External ↗',
         keywords: 'open live mvit code bb campus platform vercel',
         icon: 'external',
-        action: () => openExternal('https://bb-campus-platform.vercel.app/'),
+        action: () => openExternal(LIVE_URLS.mvitCode),
+      },
+      {
+        id: 'act-neet-live',
+        group: 'Actions',
+        label: 'Open Live NEET Pace',
+        hint: 'External ↗',
+        keywords: 'open live neet pace study tracker offline pwa',
+        icon: 'external',
+        action: () => openExternal(LIVE_URLS.neetPace),
       },
       {
         id: 'prof-github',
@@ -277,9 +301,17 @@ export function CommandPalette({
     setSelectedIndex(0);
   }, [query]);
 
+  useEffect(() => {
+    dialogRef.current
+      ?.querySelector('[data-selected="true"]')
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [selectedIndex]);
+
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === 'Escape') {
       event.preventDefault();
+      // Close only the palette when it is open over another dialog
+      event.stopPropagation();
       onClose();
       return;
     }
@@ -336,15 +368,18 @@ export function CommandPalette({
     <AnimatePresence>
       {open && (
         <div
+          ref={dialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label="Command palette"
           onKeyDown={handleKeyDown}
-          className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-16 sm:px-4 sm:pt-[15vh]"
+          className="fixed inset-0 z-50 flex items-start justify-center px-3 outline-none pt-16 sm:px-4 sm:pt-[15vh]"
         >
           {/* Backdrop */}
           <motion.button
             type="button"
+            tabIndex={-1}
             aria-label="Close command palette"
             onClick={onClose}
             initial={prefersReducedMotion ? false : { opacity: 0 }}
@@ -432,6 +467,7 @@ export function CommandPalette({
                             <button
                               key={item.id}
                               type="button"
+                              data-selected={isSelected}
                               onMouseEnter={() => setSelectedIndex(flatIndex)}
                               onClick={item.action}
                               className="flex w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left transition-colors duration-100 cursor-pointer"

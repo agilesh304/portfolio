@@ -23,8 +23,10 @@ export interface ArchitectureNode {
   detail: string;
 }
 
+export type CaseStudyId = 'mvit-world' | 'mvit-code' | 'nfc-menu';
+
 export interface CaseStudyContent {
-  id: 'mvit-code' | 'nfc-menu';
+  id: CaseStudyId;
   eyebrow: string;
   title: string;
   subtitle: string;
@@ -44,11 +46,28 @@ export interface CaseStudyContent {
   }[];
 }
 
+export const WORLD_FEATURES: string[] = [
+  'Procedural 3D campus, from the Main Block to the Sports Ground',
+  'One shared campus room, designed for about 50 players',
+  'Ground League in 4v4, 2v2 and 1v1, plus Bench Dodge 1v1',
+  'Touch controls, multi-mood soundtrack, installable on phones',
+];
+
+export const WORLD_STACK: string[] = [
+  'Three.js',
+  'React',
+  'TypeScript',
+  'Vite',
+  'Durable Objects',
+  'PeerJS',
+  'Supabase',
+];
+
 export const MVIT_FEATURES: string[] = [
-  'Student coding performance dashboards',
-  'Department-wise rankings & live leaderboards',
-  'Student profile management & instant search',
-  'Multi-platform coding profile integration',
+  'Coding performance dashboards',
+  'Department rankings & leaderboards',
+  'Student profiles & instant search',
+  'Multi-platform profile sync',
 ];
 
 export const MVIT_STACK: string[] = ['React', 'Python', 'FastAPI', 'Supabase'];
@@ -202,15 +221,62 @@ export const CAFE_MENU_ITEMS: CafeMenuItem[] = [
   { id: 'ghee-roast', name: 'Ghee Roast', tag: 'Golden · Clarified', price: 110 },
 ];
 
-export const NFC_STACK: string[] = [
-  'React',
-  'Firebase',
-  'Firestore',
-  'NFC Technology',
-  'HTML/CSS',
-];
+export const NFC_STACK: string[] = ['React', 'Firebase', 'Firestore', 'NFC'];
 
-export const CASE_STUDIES: Record<'mvit-code' | 'nfc-menu', CaseStudyContent> = {
+export const NEET_STACK: string[] = ['HTML', 'CSS', 'JavaScript', 'Service Worker', 'PWA'];
+
+export const CASE_STUDIES: Record<CaseStudyId, CaseStudyContent> = {
+  'mvit-world': {
+    id: 'mvit-world',
+    eyebrow: 'FLAGSHIP · LIVE 3D WORLD',
+    title: 'MVIT World',
+    subtitle: 'Browser-Based 3D Campus You Can Walk Around',
+    role: 'Creator & Lead Developer · with a peer dev team',
+    timeline: 'Live in production',
+    overview:
+      'MVIT World is a 3D replica of the Manakula Vinayagar Institute of Technology campus that opens in a browser tab. Students walk the grounds together, meet at the canteen, and challenge each other to short matches.',
+    problemStatement:
+      'It had to run on phones and low-end laptops, and it had to keep a shared multiplayer campus alive on free-tier infrastructure. Both limits shaped the geometry, the networking and the caching.',
+    architectureSummary:
+      'The campus is generated in the browser. One Durable Object holds the shared room, and the game falls back to peer-to-peer channels when that room is not available.',
+    architectureNodes: [
+      {
+        step: '01 · CLIENT',
+        title: 'React + Three.js',
+        detail: 'Builds the campus from code and layout data, with touch controls for phones.',
+      },
+      {
+        step: '02 · DEFAULT ROOM',
+        title: 'Cloudflare Durable Object',
+        detail: 'One shared campus over hibernating WebSockets, designed for about 50 players at once.',
+      },
+      {
+        step: '03 · FALLBACK',
+        title: 'PeerJS Channels',
+        detail: 'If the room is unreachable, full or near its daily budget, players connect peer to peer instead.',
+      },
+      {
+        step: '04 · DATA',
+        title: 'Edge Functions + Supabase',
+        detail: 'Votes are cached at the edge. Supabase keeps the visit count and adds up players across the PeerJS channels.',
+      },
+    ],
+    evolutionTitle: 'Production Problems & Trade-offs',
+    evolutionPoints: [
+      'Votes were using about 900 of the 1,000 KV list calls the free plan allows each day, because every open page polled the API once a minute. The vote summary is now cached at the edge for five minutes, and a new vote updates that cached copy without another list call.',
+      'Multiplayer began on PeerJS channels, which split players into separate groups. Moving the default to one Durable Object put everyone on the same campus, and PeerJS stayed as the fallback.',
+      'Leaving a match has two rules. In a squad game a bot takes the empty seat so the match can finish. In a 1v1 the match ends and the other player is told who left.',
+    ],
+    honestScope:
+      'About 50 players is the size the room is designed for, not a traffic record. MVIT World can be installed from the browser, but it needs a connection to play.',
+    links: [
+      {
+        label: 'Enter MVIT World',
+        href: 'https://mvit-world.pages.dev/',
+        primary: true,
+      },
+    ],
+  },
   'mvit-code': {
     id: 'mvit-code',
     eyebrow: 'FLAGSHIP · LIVE PLATFORM',

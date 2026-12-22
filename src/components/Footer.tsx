@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { CODING_PROFILES } from '../data/journey';
+import { RESUME_FILENAME, RESUME_URL } from '../data/profile';
 import { SignatureMark } from './SignatureMark';
 
 interface FooterProps {
@@ -65,7 +66,7 @@ export function Footer({ onNotify, onTriggerTribute }: FooterProps) {
               <span style={{ color: 'var(--text-muted)' }}>/</span>
               <span
                 className="font-tamil text-sm normal-case tracking-normal"
-                style={{ color: 'var(--text-primary)', opacity: 0.55 }}
+                style={{ color: 'var(--text-primary)', opacity: 0.72 }}
               >
                 தொடர்பு
               </span>
@@ -109,27 +110,29 @@ export function Footer({ onNotify, onTriggerTribute }: FooterProps) {
                 )}
               </button>
 
-              <a
-                href="/assets/Agilesh_S_Resume.pdf"
-                download="Agilesh_S_Resume.pdf"
-                className="inline-flex h-10 items-center gap-1.5 rounded-sm border px-4 font-mono text-xs font-medium uppercase tracking-[0.06em] transition-colors duration-150"
-                style={{
-                  backgroundColor: 'var(--bg-canvas)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--text-primary)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border-strong)';
-                  e.currentTarget.style.color = 'var(--accent-gold)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border-subtle)';
-                  e.currentTarget.style.color = 'var(--text-primary)';
-                }}
-              >
-                <span>Download Resume</span>
-                <ArrowDown className="h-3.5 w-3.5" />
-              </a>
+              {RESUME_URL && (
+                <a
+                  href={RESUME_URL}
+                  download={RESUME_FILENAME}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-sm border px-4 font-mono text-xs font-medium uppercase tracking-[0.06em] transition-colors duration-150"
+                  style={{
+                    backgroundColor: 'var(--bg-canvas)',
+                    borderColor: 'var(--border-subtle)',
+                    color: 'var(--text-primary)',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--border-strong)';
+                    e.currentTarget.style.color = 'var(--accent-gold)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--border-subtle)';
+                    e.currentTarget.style.color = 'var(--text-primary)';
+                  }}
+                >
+                  <span>Download Resume</span>
+                  <ArrowDown className="h-3.5 w-3.5" />
+                </a>
+              )}
 
               <a
                 href="https://www.linkedin.com/in/agilesh-s-252b5a290"

@@ -78,7 +78,7 @@ export function MvitLeaderboardWidget() {
             color: 'var(--accent-gold)',
           }}
         >
-          INTERACTIVE PREVIEW
+          SAMPLE DATA
         </span>
       </div>
 
@@ -111,7 +111,7 @@ export function MvitLeaderboardWidget() {
                     layoutId={prefersReducedMotion ? undefined : 'mvit-dept-pill'}
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     className="absolute inset-0 rounded-sm"
-                    style={{ backgroundColor: 'var(--accent-gold)' }}
+                    style={{ backgroundColor: 'var(--gold-fill)' }}
                   />
                 )}
                 <span className="relative z-10">{tab}</span>
@@ -220,7 +220,7 @@ export function MvitLeaderboardWidget() {
                     className="h-full rounded-full transition-all duration-300"
                     style={{
                       width: `${pct}%`,
-                      backgroundColor: isLeader ? 'var(--accent-gold)' : 'var(--accent-ink)',
+                      backgroundColor: isLeader ? 'var(--gold-fill)' : 'var(--accent-ink)',
                     }}
                   />
                 </div>

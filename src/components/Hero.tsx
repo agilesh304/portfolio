@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { LIVE_URLS } from '../data/profile';
 import type { ThemeMode } from '../types/theme';
 
 interface HeroProps {
@@ -16,7 +17,10 @@ const PROOF_ITEMS = [
 ];
 
 const EMAIL_ADDRESS = 'agilesh304@gmail.com';
-const MVIT_CODE_URL = 'https://bb-campus-platform.vercel.app/';
+const LIVE_LINKS = [
+  { label: 'MVIT World', href: LIVE_URLS.mvitWorld },
+  { label: 'MVIT CODE', href: LIVE_URLS.mvitCode },
+];
 
 export function Hero({ theme, onNotify }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -133,13 +137,13 @@ export function Hero({ theme, onNotify }: HeroProps) {
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full"
-              style={{ backgroundColor: 'var(--accent-gold)' }}
+              style={{ backgroundColor: 'var(--gold-fill)' }}
             />
             <span>PUDUCHERRY · B.TECH AI &amp; ML</span>
             <span aria-hidden="true" style={{ color: 'var(--text-muted)' }}>
               ·
             </span>
-            <span className="font-tamil text-xs normal-case tracking-normal opacity-65">
+            <span className="font-tamil text-xs normal-case tracking-normal opacity-90">
               அகிலேஷ்
             </span>
           </div>
@@ -219,7 +223,7 @@ export function Hero({ theme, onNotify }: HeroProps) {
                 )}
 
                 <img
-                  src="/assets/hero-silhouette.webp"
+                  src="/assets/hero-silhouette-1600.webp"
                   alt="Silhouette of Agilesh S looking out a gridded window in Puducherry"
                   fetchPriority="high"
                   decoding="sync"
@@ -270,12 +274,12 @@ export function Hero({ theme, onNotify }: HeroProps) {
             paper and build practical software &amp; ML systems through code and AI.
           </p>
 
-          {/* Responsive CTA Row: 2-col grid + full-width link on mobile, inline flex on sm+ */}
-          <div className="mt-6 grid w-full grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
+          {/* Responsive CTA Row: 2x2 grid on mobile, inline flex on sm+ */}
+          <div className="mt-6 grid w-full grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
             <a
               href="#work"
               onClick={handleExploreWork}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-sm px-4 text-sm font-medium transition-colors duration-150 sm:w-auto sm:px-5"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-sm px-4 text-sm font-medium transition-colors duration-150 sm:w-auto"
               style={{
                 backgroundColor: 'var(--cta-primary-bg)',
                 color: 'var(--cta-primary-text)',
@@ -328,30 +332,19 @@ export function Hero({ theme, onNotify }: HeroProps) {
               )}
             </button>
 
-            <a
-              href={MVIT_CODE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="col-span-2 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-sm border px-4 font-mono text-xs font-medium tracking-[0.04em] transition-colors duration-150 sm:col-span-1 sm:w-auto"
-              style={{
-                backgroundColor: 'transparent',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-secondary)',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border-strong)';
-                e.currentTarget.style.color = 'var(--text-primary)';
-                e.currentTarget.style.backgroundColor = 'var(--bg-surface)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border-subtle)';
-                e.currentTarget.style.color = 'var(--text-secondary)';
-                e.currentTarget.style.backgroundColor = 'transparent';
-              }}
-            >
-              <span>Live: MVIT CODE</span>
-              <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--accent-gold)' }} />
-            </a>
+            {LIVE_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${link.label}, live site`}
+                className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-sm border border-[var(--border-subtle)] px-3 font-mono text-xs font-medium tracking-[0.02em] text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] sm:w-auto"
+              >
+                <span>{link.label}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--accent-gold)' }} />
+              </a>
+            ))}
           </div>
 
           {/* 4-Column Proof Strip: 2x2 boxed telemetry grid on mobile, clean 4-col hairline row on lg+ */}

@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
@@ -10,47 +10,38 @@ import {
   type GoldPipelineStage,
   type PollutantDetail,
 } from '../data/mlProjects';
+import { CornerCrosshairs } from './CornerCrosshairs';
 import { SectionHeader } from './SectionHeader';
-
-function MlCardCrosshairs() {
-  return (
-    <>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-2.5 top-2 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-2.5 top-2 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-2 left-2.5 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-2 right-2.5 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-    </>
-  );
-}
 
 export function MlLab() {
   const prefersReducedMotion = useReducedMotion();
   const [stageId, setStageId] = useState<GoldPipelineStage['id']>('tuning');
   const [pollutantId, setPollutantId] = useState<PollutantDetail['id']>('pm25');
+
+  const stageRailRef = useRef<HTMLDivElement | null>(null);
+
+  // On phones the stage rail scrolls sideways: keep the selected stage in view
+  useEffect(() => {
+    const rail = stageRailRef.current;
+    const pill = rail?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!rail || !pill) {
+      return;
+    }
+    const centre = () => {
+      const railBox = rail.getBoundingClientRect();
+      const pillBox = pill.getBoundingClientRect();
+      rail.scrollLeft += pillBox.left - railBox.left - (railBox.width - pillBox.width) / 2;
+    };
+    centre();
+    // The pills change width when the web font arrives
+    let cancelled = false;
+    void document.fonts?.ready.then(() => {
+      if (!cancelled) centre();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [stageId]);
 
   const activeStage =
     GOLD_PIPELINE_STAGES.find((stage) => stage.id === stageId) ?? GOLD_PIPELINE_STAGES[0];
@@ -84,7 +75,7 @@ export function MlLab() {
             e.currentTarget.style.borderColor = 'var(--border-subtle)';
           }}
         >
-          <MlCardCrosshairs />
+          <CornerCrosshairs />
 
           <div>
             {/* Top Meta Bar */}
@@ -125,13 +116,17 @@ export function MlLab() {
 
             {/* Interactive Pipeline Inspector */}
             <div className="mt-5">
-              <div className="no-scrollbar mb-2.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+              <div
+                ref={stageRailRef}
+                className="no-scrollbar mb-2.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
+              >
                 {GOLD_PIPELINE_STAGES.map((stage, idx) => {
                   const active = stage.id === stageId;
                   return (
                     <Fragment key={stage.id}>
                       <button
                         type="button"
+                        aria-pressed={active}
                         onClick={() => setStageId(stage.id)}
                         className="shrink-0 whitespace-nowrap rounded-sm border px-2.5 py-1.5 font-mono text-[10px] font-medium tracking-[0.06em] transition-colors duration-150 cursor-pointer sm:px-2 sm:py-1"
                         style={{
@@ -294,7 +289,7 @@ export function MlLab() {
             e.currentTarget.style.borderColor = 'var(--border-subtle)';
           }}
         >
-          <MlCardCrosshairs />
+          <CornerCrosshairs />
 
           <div>
             {/* Top Meta Bar */}
@@ -363,7 +358,7 @@ export function MlLab() {
                           layoutId={prefersReducedMotion ? undefined : 'aqi-pollutant-pill'}
                           transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                           className="absolute inset-0 rounded-sm"
-                          style={{ backgroundColor: 'var(--accent-gold)' }}
+                          style={{ backgroundColor: 'var(--gold-fill)' }}
                         />
                       )}
                       <span className="relative z-10">{pollutant.symbol}</span>
@@ -436,7 +431,7 @@ export function MlLab() {
                                 className="h-1.5 rounded-full transition-colors duration-200"
                                 style={{
                                   backgroundColor: highlighted
-                                    ? 'var(--accent-gold)'
+                                    ? 'var(--gold-fill)'
                                     : idx < activePollutant.emphasisSegment
                                       ? 'var(--accent-ink)'
                                       : 'var(--bg-surface-hover)',

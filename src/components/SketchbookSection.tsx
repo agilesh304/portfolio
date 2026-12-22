@@ -1,46 +1,12 @@
 import { ArrowUpRight } from 'lucide-react';
 import { SKETCH_PIECES } from '../data/sketches';
 import type { ThemeMode } from '../types/theme';
+import { CornerCrosshairs } from './CornerCrosshairs';
 import { SectionHeader } from './SectionHeader';
 
 interface SketchbookSectionProps {
   theme: ThemeMode;
   onSelectSketch: (index: number) => void;
-}
-
-function SketchCornerCrosshairs() {
-  return (
-    <>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-2.5 top-2 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-2.5 top-2 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-2 left-2.5 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-2 right-2.5 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-    </>
-  );
 }
 
 export function SketchbookSection({ theme, onSelectSketch }: SketchbookSectionProps) {
@@ -68,7 +34,7 @@ export function SketchbookSection({ theme, onSelectSketch }: SketchbookSectionPr
           borderColor: 'var(--border-subtle)',
         }}
       >
-        <SketchCornerCrosshairs />
+        <CornerCrosshairs />
 
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left 5 Cols: Authentic Desk Flat-Lay */}
@@ -94,7 +60,7 @@ export function SketchbookSection({ theme, onSelectSketch }: SketchbookSectionPr
               <div className="aspect-[16/10] w-full overflow-hidden rounded-sm lg:aspect-[4/3]">
                 <div className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]">
                   <img
-                    src={featured.src}
+                    src={featured.thumb ?? featured.src}
                     alt={featured.alt}
                     loading="lazy"
                     decoding="async"
@@ -225,7 +191,7 @@ export function SketchbookSection({ theme, onSelectSketch }: SketchbookSectionPr
                   >
                     <div className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]">
                       <img
-                        src={piece.src}
+                        src={piece.thumb ?? piece.src}
                         alt={piece.alt}
                         loading="lazy"
                         decoding="async"
@@ -238,7 +204,7 @@ export function SketchbookSection({ theme, onSelectSketch }: SketchbookSectionPr
                 ) : (
                   <div className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]">
                     <img
-                      src={piece.src}
+                      src={piece.thumb ?? piece.src}
                       alt={piece.alt}
                       loading="lazy"
                       decoding="async"

@@ -1,58 +1,37 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { MVIT_FEATURES, MVIT_STACK, NFC_STACK } from '../data/projects';
+import { LIVE_URLS } from '../data/profile';
+import {
+  MVIT_FEATURES,
+  MVIT_STACK,
+  NEET_STACK,
+  NFC_STACK,
+  WORLD_FEATURES,
+  WORLD_STACK,
+  type CaseStudyId,
+} from '../data/projects';
+import type { ThemeMode } from '../types/theme';
+import { CampusMapWidget } from './CampusMapWidget';
+import { CornerCrosshairs } from './CornerCrosshairs';
 import { MvitLeaderboardWidget } from './MvitLeaderboardWidget';
-import { NfcFlowWidget } from './NfcFlowWidget';
 import { SectionHeader } from './SectionHeader';
 
 interface ShippedWorkProps {
-  onOpenCaseStudy: (id: 'mvit-code' | 'nfc-menu') => void;
+  theme: ThemeMode;
+  onOpenCaseStudy: (id: CaseStudyId) => void;
 }
 
 type CardTab = 'overview' | 'preview';
 
-function CardCornerCrosshairs() {
-  return (
-    <>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-2.5 top-2 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-2.5 top-2 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-2 left-2.5 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-2 right-2.5 select-none font-mono text-[11px] leading-none opacity-65"
-        style={{ color: 'var(--accent-gold)' }}
-      >
-        +
-      </span>
-    </>
-  );
-}
+const CARD_CLASS =
+  'relative min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 transition-colors duration-200 hover:border-[var(--border-strong)] sm:p-6';
 
 interface MobileSegmentedTabsProps {
   layoutGroupId: string;
   activeTab: CardTab;
   previewLabel: string;
   onChange: (tab: CardTab) => void;
-  prefersReducedMotion: boolean | null;
 }
 
 function MobileSegmentedTabs({
@@ -60,8 +39,8 @@ function MobileSegmentedTabs({
   activeTab,
   previewLabel,
   onChange,
-  prefersReducedMotion,
 }: MobileSegmentedTabsProps) {
+  const prefersReducedMotion = useReducedMotion();
   const options: { id: CardTab; label: string }[] = [
     { id: 'overview', label: 'Overview' },
     { id: 'preview', label: previewLabel },
@@ -69,7 +48,7 @@ function MobileSegmentedTabs({
 
   return (
     <div
-      role="tablist"
+      role="group"
       aria-label="Project card view"
       className="mt-4 grid grid-cols-2 gap-1 rounded-lg border p-1 lg:hidden"
       style={{
@@ -83,8 +62,7 @@ function MobileSegmentedTabs({
           <button
             key={opt.id}
             type="button"
-            role="tab"
-            aria-selected={isActive}
+            aria-pressed={isActive}
             onClick={() => onChange(opt.id)}
             className="relative rounded-md px-2.5 py-2 font-mono text-[11px] font-medium transition-colors duration-150 cursor-pointer"
             style={{
@@ -96,7 +74,7 @@ function MobileSegmentedTabs({
                 layoutId={prefersReducedMotion ? undefined : layoutGroupId}
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                 className="absolute inset-0 rounded-md"
-                style={{ backgroundColor: 'var(--accent-gold)' }}
+                style={{ backgroundColor: 'var(--gold-fill)' }}
               />
             )}
             <span className="relative z-10">{opt.label}</span>
@@ -107,11 +85,264 @@ function MobileSegmentedTabs({
   );
 }
 
-export function ShippedWork({ onOpenCaseStudy }: ShippedWorkProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const [mvitTab, setMvitTab] = useState<CardTab>('overview');
-  const [nfcTab, setNfcTab] = useState<CardTab>('overview');
+function StackPills({ items, note }: { items: string[]; note?: string }) {
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-2">
+      {items.map((tech) => (
+        <span
+          key={tech}
+          className="rounded-sm border px-2.5 py-1 font-mono text-[11px]"
+          style={{
+            backgroundColor: 'var(--bg-canvas)',
+            borderColor: 'var(--border-subtle)',
+            color: 'var(--text-primary)',
+          }}
+        >
+          {tech}
+        </span>
+      ))}
+      {note && (
+        <span className="font-mono text-[11px] italic" style={{ color: 'var(--text-muted)' }}>
+          {note}
+        </span>
+      )}
+    </div>
+  );
+}
 
+function PrimaryLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex h-10 items-center gap-1.5 rounded-sm bg-[var(--cta-primary-bg)] px-3.5 text-sm sm:px-4 font-medium text-[var(--cta-primary-text)] transition-colors duration-150 hover:bg-[var(--cta-primary-hover)] hover:text-[#0B0D13]"
+    >
+      <span>{children}</span>
+      <ArrowUpRight className="h-4 w-4" />
+    </a>
+  );
+}
+
+const SECONDARY_CLASS =
+  'inline-flex h-10 items-center gap-2 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 text-sm sm:px-4 font-medium text-[var(--text-primary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)] cursor-pointer';
+
+function CaseStudyButton({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" onClick={onClick} className={SECONDARY_CLASS}>
+      <span>{children}</span>
+      <ArrowRight className="h-3.5 w-3.5" style={{ color: 'var(--accent-gold)' }} />
+    </button>
+  );
+}
+
+interface FlagshipCardProps {
+  title: string;
+  subtitle: string;
+  role: string;
+  summary: string;
+  features: string[];
+  stack: string[];
+  stackNote?: string;
+  liveUrl: string;
+  liveLabel: string;
+  previewLabel: string;
+  preview: ReactNode;
+  /** Puts the preview on the left on desktop */
+  mirrored?: boolean;
+  onOpenCaseStudy: () => void;
+}
+
+function FlagshipCard({
+  title,
+  subtitle,
+  role,
+  summary,
+  features,
+  stack,
+  stackNote,
+  liveUrl,
+  liveLabel,
+  previewLabel,
+  preview,
+  mirrored = false,
+  onOpenCaseStudy,
+}: FlagshipCardProps) {
+  const [tab, setTab] = useState<CardTab>('overview');
+  const textColumn = mirrored ? 'lg:col-start-6' : 'lg:col-start-1';
+  const previewColumn = mirrored ? 'lg:col-start-1' : 'lg:col-start-8';
+
+  return (
+    <article className={`${CARD_CLASS} lg:p-8`}>
+      <CornerCrosshairs />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8">
+        <div className={`min-w-0 lg:col-span-7 lg:row-start-1 ${textColumn}`}>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span
+              className="inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em]"
+              style={{
+                borderColor: 'var(--border-strong)',
+                backgroundColor: 'var(--gold-wash)',
+                color: 'var(--accent-gold)',
+              }}
+            >
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: 'var(--gold-fill)' }}
+              />
+              FLAGSHIP · LIVE
+            </span>
+            <span
+              className="font-mono text-[11px] uppercase tracking-[0.1em]"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              {role}
+            </span>
+          </div>
+
+          <h3
+            className="mt-4 font-display text-2xl font-semibold tracking-tight sm:text-[1.85rem]"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            {title}
+          </h3>
+          <p
+            className="mt-0.5 font-mono text-xs uppercase tracking-[0.08em]"
+            style={{ color: 'var(--accent-ink)' }}
+          >
+            {subtitle}
+          </p>
+
+          <MobileSegmentedTabs
+            layoutGroupId={`${title}-mobile-tab`}
+            activeTab={tab}
+            previewLabel={previewLabel}
+            onChange={setTab}
+          />
+        </div>
+
+        <div
+          className={`${
+            tab === 'overview' ? 'flex' : 'hidden'
+          } mt-4 min-w-0 flex-col lg:col-span-7 lg:row-start-2 lg:flex ${textColumn}`}
+        >
+          <p
+            className="max-w-2xl text-sm leading-[1.68] sm:text-[15px]"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            {summary}
+          </p>
+
+          <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-1.5 sm:mt-5 sm:grid-cols-2 sm:gap-y-2.5">
+            {features.map((feature) => (
+              <li
+                key={feature}
+                className="flex items-start gap-2.5 text-[13px] leading-snug"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="mt-[7px] inline-block h-1.5 w-1.5 shrink-0 rotate-45"
+                  style={{ backgroundColor: 'var(--gold-fill)' }}
+                />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+
+          <StackPills items={stack} note={stackNote} />
+
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-6 sm:gap-3">
+            <PrimaryLink href={liveUrl}>{liveLabel}</PrimaryLink>
+            <CaseStudyButton onClick={onOpenCaseStudy}>Case Study</CaseStudyButton>
+          </div>
+        </div>
+
+        <div
+          className={`${
+            tab === 'preview' ? 'block' : 'hidden'
+          } mt-4 min-w-0 lg:col-span-5 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:block ${previewColumn}`}
+        >
+          {preview}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+interface CompactCardProps {
+  meta: string;
+  title: string;
+  summary: string;
+  stack: string[];
+  actions: ReactNode;
+  children: ReactNode;
+}
+
+function CompactCard({ meta, title, summary, stack, actions, children }: CompactCardProps) {
+  return (
+    <article className={`${CARD_CLASS} flex flex-col`}>
+      <CornerCrosshairs />
+      <div
+        className="font-mono text-[11px] uppercase tracking-[0.1em]"
+        style={{ color: 'var(--text-muted)' }}
+      >
+        {meta}
+      </div>
+      <h3
+        className="mt-2.5 font-display text-xl font-semibold tracking-tight"
+        style={{ color: 'var(--text-primary)' }}
+      >
+        {title}
+      </h3>
+      <p className="mt-2 text-sm leading-[1.65]" style={{ color: 'var(--text-secondary)' }}>
+        {summary}
+      </p>
+      {children}
+      <StackPills items={stack} />
+      <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-5">{actions}</div>
+    </article>
+  );
+}
+
+const NFC_ESTIMATES = [
+  { value: '~30%', label: 'faster order processing' },
+  { value: '~80%', label: 'fewer kitchen mix-ups' },
+];
+
+const NEET_FACTS = [
+  { value: '72', label: 'NMC chapters, in 227 small chunks' },
+  { value: '1-3-7-21', label: 'day recall schedule for each chunk' },
+];
+
+function FactRow({ facts, note }: { facts: { value: string; label: string }[]; note: string }) {
+  return (
+    <div className="mt-4">
+      <dl className="grid grid-cols-2 gap-4 border-y py-3" style={{ borderColor: 'var(--border-subtle)' }}>
+        {facts.map((fact) => (
+          <div key={fact.value} className="flex flex-col-reverse justify-end">
+            <dt className="mt-0.5 text-xs leading-snug" style={{ color: 'var(--text-secondary)' }}>
+              {fact.label}
+            </dt>
+            <dd
+              className="font-display text-lg font-semibold tracking-tight"
+              style={{ color: 'var(--accent-gold)' }}
+            >
+              {fact.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+        {note}
+      </p>
+    </div>
+  );
+}
+
+export function ShippedWork({ theme, onOpenCaseStudy }: ShippedWorkProps) {
   return (
     <section
       id="work"
@@ -125,387 +356,85 @@ export function ShippedWork({ onOpenCaseStudy }: ShippedWorkProps) {
       />
 
       <div className="space-y-6 sm:space-y-10">
-        {/* Project 01: Flagship MVIT CODE (7 cols left / 5 cols right on lg+) */}
-        <article
-          className="group relative min-w-0 rounded-xl border p-4 transition-colors duration-200 sm:p-6 lg:p-8"
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderColor: 'var(--border-subtle)',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = 'var(--border-strong)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = 'var(--border-subtle)';
-          }}
-        >
-          <CardCornerCrosshairs />
+        <FlagshipCard
+          title="MVIT World"
+          subtitle="Browser-Based 3D Campus"
+          role="Creator & Lead Developer"
+          summary="A 3D replica of the MVIT campus that opens in a browser tab. Walk the grounds with other students, stop at the canteen, and challenge someone to a match. Built with a peer dev team to run on phones and low-end laptops."
+          features={WORLD_FEATURES}
+          stack={WORLD_STACK}
+          liveUrl={LIVE_URLS.mvitWorld}
+          liveLabel="Enter World"
+          previewLabel="Campus Map ✦"
+          preview={<CampusMapWidget theme={theme} />}
+          onOpenCaseStudy={() => onOpenCaseStudy('mvit-world')}
+        />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-x-8">
-            {/* Header Block (Meta + Title + Subtitle) */}
-            <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em]"
-                  style={{
-                    borderColor: 'var(--border-strong)',
-                    backgroundColor: 'var(--gold-wash)',
-                    color: 'var(--accent-gold)',
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: 'var(--accent-gold)' }}
-                  />
-                  FLAGSHIP · LIVE
-                </span>
+        <FlagshipCard
+          mirrored
+          title="MVIT CODE"
+          subtitle="Campus Coding Performance Platform"
+          role="Project Lead · ByteBreakers"
+          summary="One place to see how students across the campus are doing in competitive programming. It links their coding profiles, tracks activity, and ranks departments, so nobody has to keep a spreadsheet."
+          features={MVIT_FEATURES}
+          stack={MVIT_STACK}
+          stackNote="(migrated from Firebase/Firestore)"
+          liveUrl={LIVE_URLS.mvitCode}
+          liveLabel="Visit Live App"
+          previewLabel="Sample Board ✦"
+          preview={<MvitLeaderboardWidget />}
+          onOpenCaseStudy={() => onOpenCaseStudy('mvit-code')}
+        />
 
-                <span
-                  className="font-mono text-[11px] uppercase tracking-[0.1em]"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  PROJECT LEAD · BYTEBREAKERS
-                </span>
-              </div>
-
-              <h3
-                className="mt-4 font-display text-2xl font-semibold tracking-tight sm:text-[1.85rem]"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                MVIT CODE
-              </h3>
-              <p
-                className="mt-0.5 font-mono text-xs uppercase tracking-[0.08em]"
-                style={{ color: 'var(--accent-ink)' }}
-              >
-                Campus Coding Performance Platform
-              </p>
-
-              {/* Mobile Segmented Control */}
-              <MobileSegmentedTabs
-                layoutGroupId="mvit-mobile-tab"
-                activeTab={mvitTab}
-                previewLabel="Live Leaderboard ✦"
-                onChange={setMvitTab}
-                prefersReducedMotion={prefersReducedMotion}
+        <div>
+          <h3
+            className="mb-4 font-display text-base font-semibold tracking-tight"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Also shipped
+          </h3>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <CompactCard
+              meta="Team Leader · Mar–Apr 2025"
+              title="NFC Smart Restaurant Menu"
+              summary="Tap a table tag, order from the browser, and the ticket shows up in the kitchen. No app to install, and no order passed along by word of mouth."
+              stack={NFC_STACK}
+              actions={
+                <CaseStudyButton onClick={() => onOpenCaseStudy('nfc-menu')}>
+                  Try the 4-Step Flow
+                </CaseStudyButton>
+              }
+            >
+              <FactRow
+                facts={NFC_ESTIMATES}
+                note="Project estimates from prototype testing, not audited results."
               />
-            </div>
+            </CompactCard>
 
-            {/* Overview Body */}
-            <div
-              className={`${
-                mvitTab === 'overview' ? 'flex' : 'hidden'
-              } mt-4 min-w-0 flex-col justify-between lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-4 lg:flex`}
-            >
-              <div>
-                <p
-                  className="max-w-2xl text-sm leading-[1.68] sm:text-[15px]"
-                  style={{ color: 'var(--text-secondary)' }}
-                >
-                  Built to bring campus-wide visibility to student competitive programming
-                  activity—combining platform profile integration, automated activity tracking
-                  workflows, department-wise rankings, and institutional monitoring.
-                </p>
-
-                {/* Verified Feature Grid (2x2) */}
-                <ul className="mt-4 grid grid-cols-1 gap-2 sm:mt-5 sm:grid-cols-2 sm:gap-2.5">
-                  {MVIT_FEATURES.map((feature, idx) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-2 rounded-md border px-3 py-2 text-xs leading-snug sm:text-[13px]"
-                      style={{
-                        backgroundColor: 'var(--bg-canvas)',
-                        borderColor: 'var(--border-subtle)',
-                        color: 'var(--text-primary)',
-                      }}
-                    >
-                      <span
-                        className="mt-0.5 font-mono text-[10px]"
-                        style={{ color: 'var(--accent-gold)' }}
-                      >
-                        0{idx + 1}
-                      </span>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Stack Evolution Strip */}
-                <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
-                  {MVIT_STACK.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-sm border px-2.5 py-1 font-mono text-[11px]"
-                      style={{
-                        backgroundColor: 'var(--bg-canvas)',
-                        borderColor: 'var(--border-subtle)',
-                        color: 'var(--text-primary)',
-                      }}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  <span
-                    className="font-mono text-[11px] italic"
-                    style={{ color: 'var(--text-muted)' }}
+            <CompactCard
+              meta="Offline-First Web App"
+              title="NEET Pace"
+              summary="A study tracker for NEET 2027 that forgives a missed day. It works offline, needs no account, and keeps everything on the student’s own device."
+              stack={NEET_STACK}
+              actions={
+                <>
+                  <PrimaryLink href={LIVE_URLS.neetPace}>Open NEET Pace</PrimaryLink>
+                  <a
+                    href="https://github.com/agilesh304/neet-pace"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={SECONDARY_CLASS}
                   >
-                    (migrated from Firebase/Firestore)
-                  </span>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
-                <a
-                  href="https://bb-campus-platform.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-sm px-4 text-sm font-medium transition-colors duration-150"
-                  style={{
-                    backgroundColor: 'var(--cta-primary-bg)',
-                    color: 'var(--cta-primary-text)',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--cta-primary-hover)';
-                    e.currentTarget.style.color = '#0B0D13';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--cta-primary-bg)';
-                    e.currentTarget.style.color = 'var(--cta-primary-text)';
-                  }}
-                >
-                  <span>Visit Live App</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => onOpenCaseStudy('mvit-code')}
-                  className="inline-flex h-10 items-center gap-2 rounded-sm border px-4 text-sm font-medium transition-colors duration-150 cursor-pointer"
-                  style={{
-                    backgroundColor: 'var(--bg-canvas)',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--text-primary)',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--border-strong)';
-                    e.currentTarget.style.backgroundColor = 'var(--bg-surface-hover)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--border-subtle)';
-                    e.currentTarget.style.backgroundColor = 'var(--bg-canvas)';
-                  }}
-                >
-                  <span>Read Architecture Case Study</span>
-                  <ArrowRight className="h-3.5 w-3.5" style={{ color: 'var(--accent-gold)' }} />
-                </button>
-              </div>
-            </div>
-
-            {/* Interactive Leaderboard Preview */}
-            <div
-              className={`${
-                mvitTab === 'preview' ? 'block' : 'hidden'
-              } mt-4 min-w-0 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:block`}
+                    <span>Source</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--accent-gold)' }} />
+                  </a>
+                </>
+              }
             >
-              <MvitLeaderboardWidget />
-            </div>
+              <FactRow facts={NEET_FACTS} note="Plain HTML, CSS and JavaScript, with no build step." />
+            </CompactCard>
           </div>
-        </article>
-
-        {/* Project 02: NFC Smart Restaurant Menu Ordering System (Reversed 5 left / 7 right on lg+) */}
-        <article
-          className="group relative min-w-0 rounded-xl border p-4 transition-colors duration-200 sm:p-6 lg:p-8"
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderColor: 'var(--border-subtle)',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = 'var(--border-strong)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = 'var(--border-subtle)';
-          }}
-        >
-          <CardCornerCrosshairs />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-x-8">
-            {/* Header Block (Meta + Title) */}
-            <div className="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-start-1">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span
-                  className="rounded-sm border px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em]"
-                  style={{
-                    borderColor: 'var(--border-subtle)',
-                    backgroundColor: 'var(--bg-canvas)',
-                    color: 'var(--accent-gold)',
-                  }}
-                >
-                  TEAM LEADER · MAR–APR 2025
-                </span>
-                <span
-                  className="font-mono text-[11px] uppercase tracking-[0.1em]"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  WEB + HARDWARE WORKFLOW
-                </span>
-              </div>
-
-              <h3
-                className="mt-4 font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                NFC Smart Restaurant Menu Ordering System
-              </h3>
-
-              {/* Mobile Segmented Control */}
-              <MobileSegmentedTabs
-                layoutGroupId="nfc-mobile-tab"
-                activeTab={nfcTab}
-                previewLabel="4-Step Simulator ✦"
-                onChange={setNfcTab}
-                prefersReducedMotion={prefersReducedMotion}
-              />
-            </div>
-
-            {/* Interactive 4-Step NFC Widget (Left 5 cols on desktop) */}
-            <div
-              className={`${
-                nfcTab === 'preview' ? 'block' : 'hidden'
-              } mt-4 min-w-0 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:block`}
-            >
-              <NfcFlowWidget />
-            </div>
-
-            {/* Overview Body (Right 7 cols on desktop) */}
-            <div
-              className={`${
-                nfcTab === 'overview' ? 'flex' : 'hidden'
-              } mt-4 min-w-0 flex-col justify-between lg:col-span-7 lg:col-start-6 lg:row-start-2 lg:mt-3.5 lg:flex`}
-            >
-              <div>
-                <p
-                  className="max-w-2xl text-sm leading-[1.68] sm:text-[15px]"
-                  style={{ color: 'var(--text-secondary)' }}
-                >
-                  Eliminates paper menu delays and manual order handoffs by pairing contactless
-                  table NFC tags with a real-time React + Firebase ordering workflow synced
-                  directly to the kitchen.
-                </p>
-
-                {/* Two-Column Estimated Workflow Impact Boxes (Side-by-side even on mobile) */}
-                <div className="mt-4 sm:mt-5">
-                  <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-                    <div
-                      className="rounded-lg border p-3 sm:p-3.5"
-                      style={{
-                        backgroundColor: 'var(--bg-canvas)',
-                        borderColor: 'var(--border-subtle)',
-                      }}
-                    >
-                      <div
-                        className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
-                        style={{ color: 'var(--accent-gold)' }}
-                      >
-                        ~30%
-                      </div>
-                      <div
-                        className="mt-1 text-xs font-medium leading-snug sm:text-[13px]"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        Faster order processing{' '}
-                        <span
-                          className="block font-normal italic sm:inline"
-                          style={{ color: 'var(--text-muted)' }}
-                        >
-                          (project estimate)
-                        </span>
-                      </div>
-                    </div>
-
-                    <div
-                      className="rounded-lg border p-3 sm:p-3.5"
-                      style={{
-                        backgroundColor: 'var(--bg-canvas)',
-                        borderColor: 'var(--border-subtle)',
-                      }}
-                    >
-                      <div
-                        className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
-                        style={{ color: 'var(--accent-gold)' }}
-                      >
-                        ~80%
-                      </div>
-                      <div
-                        className="mt-1 text-xs font-medium leading-snug sm:text-[13px]"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        Less kitchen miscommunication{' '}
-                        <span
-                          className="block font-normal italic sm:inline"
-                          style={{ color: 'var(--text-muted)' }}
-                        >
-                          (project estimate)
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p
-                    className="mt-2 font-mono text-[10px] leading-relaxed"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    Project workflow estimates based on prototype testing, not independently
-                    audited production benchmarks.
-                  </p>
-                </div>
-
-                {/* Stack Pills */}
-                <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
-                  {NFC_STACK.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-sm border px-2.5 py-1 font-mono text-[11px]"
-                      style={{
-                        backgroundColor: 'var(--bg-canvas)',
-                        borderColor: 'var(--border-subtle)',
-                        color: 'var(--text-primary)',
-                      }}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Action Button */}
-              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
-                <button
-                  type="button"
-                  onClick={() => onOpenCaseStudy('nfc-menu')}
-                  className="inline-flex h-10 items-center gap-2 rounded-sm border px-4 text-sm font-medium transition-colors duration-150 cursor-pointer"
-                  style={{
-                    backgroundColor: 'var(--bg-canvas)',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--text-primary)',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--border-strong)';
-                    e.currentTarget.style.backgroundColor = 'var(--bg-surface-hover)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--border-subtle)';
-                    e.currentTarget.style.backgroundColor = 'var(--bg-canvas)';
-                  }}
-                >
-                  <span>Inspect System Flow &amp; Notes</span>
-                  <ArrowRight className="h-3.5 w-3.5" style={{ color: 'var(--accent-gold)' }} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
   );

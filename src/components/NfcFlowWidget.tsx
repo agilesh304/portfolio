@@ -386,7 +386,7 @@ export function NfcFlowWidget() {
                         className="font-mono text-[10px] uppercase tracking-[0.08em]"
                         style={{ color: 'var(--accent-gold)' }}
                       >
-                        LATENCY: 0.4s · TABLE #07
+                        DEMO ORDER · TABLE #07
                       </div>
                     </div>
                   </div>

@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight, ShieldCheck, X } from 'lucide-react';
 import type { CaseStudyContent } from '../data/projects';
+import { useDialogFocus } from '../hooks/useDialogFocus';
+import { NfcFlowWidget } from './NfcFlowWidget';
 
 interface CaseStudyDrawerProps {
   study: CaseStudyContent | null;
@@ -20,6 +22,9 @@ const TABS: { id: DrawerTab; label: string }[] = [
 export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
   const prefersReducedMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<DrawerTab>('all');
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  useDialogFocus(study !== null, dialogRef);
 
   useEffect(() => {
     setActiveTab('all');
@@ -53,7 +58,9 @@ export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
     <AnimatePresence>
       {study && (
         <div
-          className="fixed inset-0 z-50 flex justify-end"
+          ref={dialogRef}
+          tabIndex={-1}
+          className="fixed inset-0 z-50 flex justify-end outline-none"
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-study-drawer-title"
@@ -61,6 +68,7 @@ export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
           {/* Backdrop */}
           <motion.button
             type="button"
+            tabIndex={-1}
             aria-label="Close case study drawer"
             onClick={onClose}
             initial={prefersReducedMotion ? false : { opacity: 0 }}
@@ -142,6 +150,7 @@ export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
                   <button
                     key={tab.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setActiveTab(tab.id)}
                     className="rounded-sm border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors duration-150 cursor-pointer"
                     style={{
@@ -218,6 +227,12 @@ export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
                       {study.problemStatement}
                     </p>
                   </div>
+                </section>
+              )}
+
+              {study.id === 'nfc-menu' && showSection('overview') && (
+                <section aria-label="Interactive ordering flow">
+                  <NfcFlowWidget />
                 </section>
               )}
 

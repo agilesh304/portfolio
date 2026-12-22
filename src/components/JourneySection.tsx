@@ -8,12 +8,13 @@ import {
 import { GithubActivityCard } from './GithubActivityCard';
 import { SectionHeader } from './SectionHeader';
 
-type MobileStackFilter = 'All' | 'ML & Data' | 'Web' | 'DB' | 'Tools';
+type MobileStackFilter = 'All' | 'Lang' | 'ML & Data' | 'Web' | 'DB' | 'Tools';
 
 const MOBILE_STACK_FILTERS: { id: MobileStackFilter; label: string; categoryLabel?: string }[] = [
   { id: 'All', label: 'All' },
+  { id: 'Lang', label: 'Languages', categoryLabel: 'LANGUAGES' },
   { id: 'ML & Data', label: 'ML & Data', categoryLabel: 'ML & DATA' },
-  { id: 'Web', label: 'Web', categoryLabel: 'WEB & BACKEND' },
+  { id: 'Web', label: 'Web & 3D', categoryLabel: 'WEB, 3D & EDGE' },
   { id: 'DB', label: 'DB', categoryLabel: 'DATABASES' },
   { id: 'Tools', label: 'Tools', categoryLabel: 'TOOLS & WORKFLOW' },
 ];
@@ -337,7 +338,7 @@ export function JourneySection() {
                 <span
                   aria-hidden="true"
                   className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45"
-                  style={{ backgroundColor: 'var(--accent-gold)' }}
+                  style={{ backgroundColor: 'var(--gold-fill)' }}
                 />
                 <div className="text-xs leading-relaxed sm:text-[13px]">
                   <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
@@ -353,7 +354,7 @@ export function JourneySection() {
                 <span
                   aria-hidden="true"
                   className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45"
-                  style={{ backgroundColor: 'var(--accent-gold)' }}
+                  style={{ backgroundColor: 'var(--gold-fill)' }}
                 />
                 <div className="text-xs leading-relaxed sm:text-[13px]">
                   <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
@@ -369,7 +370,7 @@ export function JourneySection() {
                 <span
                   aria-hidden="true"
                   className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45"
-                  style={{ backgroundColor: 'var(--accent-gold)' }}
+                  style={{ backgroundColor: 'var(--gold-fill)' }}
                 />
                 <div className="text-xs leading-relaxed sm:text-[13px]">
                   <span className="font-medium" style={{ color: 'var(--text-primary)' }}>

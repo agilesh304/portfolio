@@ -100,6 +100,7 @@ export const TECH_STACK: StackCategory[] = [
     label: 'LANGUAGES',
     items: [
       { name: 'Python', core: true },
+      { name: 'TypeScript', core: true },
       { name: 'SQL', core: true },
       { name: 'Java (Learning)' },
     ],
@@ -117,13 +118,16 @@ export const TECH_STACK: StackCategory[] = [
     ],
   },
   {
-    label: 'WEB & BACKEND',
+    label: 'WEB, 3D & EDGE',
     items: [
       { name: 'React', core: true },
       { name: 'FastAPI', core: true },
+      { name: 'Three.js', core: true },
+      { name: 'Tailwind CSS' },
+      { name: 'Cloudflare Pages / Durable Objects' },
+      { name: 'PWA' },
       { name: 'REST APIs' },
-      { name: 'HTML' },
-      { name: 'CSS' },
+      { name: 'HTML / CSS' },
     ],
   },
   {

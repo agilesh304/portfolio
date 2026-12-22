@@ -1,4 +1,5 @@
 import { ArrowDown, Moon, PenTool } from 'lucide-react';
+import { RESUME_FILENAME, RESUME_URL } from '../data/profile';
 import type { ThemeMode } from '../types/theme';
 
 interface NavbarProps {
@@ -127,26 +128,28 @@ export function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: NavbarPro
             </button>
 
             {/* High-contrast Resume CTA */}
-            <a
-              href="/assets/Agilesh_S_Resume.pdf"
-              download="Agilesh_S_Resume.pdf"
-              className="inline-flex h-8 items-center gap-1.5 rounded px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.07em] transition-colors duration-150"
-              style={{
-                backgroundColor: 'var(--cta-primary-bg)',
-                color: 'var(--cta-primary-text)',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--cta-primary-hover)';
-                e.currentTarget.style.color = '#0B0D13';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--cta-primary-bg)';
-                e.currentTarget.style.color = 'var(--cta-primary-text)';
-              }}
-            >
-              <span>Resume</span>
-              <ArrowDown className="h-3 w-3" strokeWidth={2.25} />
-            </a>
+            {RESUME_URL && (
+              <a
+                href={RESUME_URL}
+                download={RESUME_FILENAME}
+                className="inline-flex h-8 items-center gap-1.5 rounded px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.07em] transition-colors duration-150"
+                style={{
+                  backgroundColor: 'var(--cta-primary-bg)',
+                  color: 'var(--cta-primary-text)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--cta-primary-hover)';
+                  e.currentTarget.style.color = '#0B0D13';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--cta-primary-bg)';
+                  e.currentTarget.style.color = 'var(--cta-primary-text)';
+                }}
+              >
+                <span>Resume</span>
+                <ArrowDown className="h-3 w-3" strokeWidth={2.25} />
+              </a>
+            )}
           </div>
         </div>
 
@@ -174,18 +177,20 @@ export function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: NavbarPro
             )}
           </button>
 
-          <a
-            href="/assets/Agilesh_S_Resume.pdf"
-            download="Agilesh_S_Resume.pdf"
-            className="inline-flex h-8 items-center gap-1 rounded px-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
-            style={{
-              backgroundColor: 'var(--cta-primary-bg)',
-              color: 'var(--cta-primary-text)',
-            }}
-          >
-            <span>Resume</span>
-            <ArrowDown className="h-3 w-3" strokeWidth={2.25} />
-          </a>
+          {RESUME_URL && (
+            <a
+              href={RESUME_URL}
+              download={RESUME_FILENAME}
+              className="inline-flex h-8 items-center gap-1 rounded px-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em]"
+              style={{
+                backgroundColor: 'var(--cta-primary-bg)',
+                color: 'var(--cta-primary-text)',
+              }}
+            >
+              <span>Resume</span>
+              <ArrowDown className="h-3 w-3" strokeWidth={2.25} />
+            </a>
+          )}
         </div>
       </div>
     </header>

@@ -20,9 +20,9 @@
 - `--border-strong`: `rgba(232, 185, 73, 0.45)`
 - `--text-primary`: `#ECEFF4` (Soft starlight white)
 - `--text-secondary`: `#9AA4B2`
-- `--text-muted`: `#647082`
+- `--text-muted`: `#7A8698`
 - `--accent-gold`: `#E8B949` (Primary highlight: constellation nodes, active states, verified metrics)
-- `--accent-ink`: `#4C7CF0` (Secondary accent inspired by blue ballpoint ink cross-hatching)
+- `--accent-ink`: `#5B88F3` (Secondary accent inspired by blue ballpoint ink cross-hatching)
 
 ### Sketch Light Mode ("Pondy Paper")
 - `--bg-canvas`: `#F4F0E6` (Warm textured sketchbook paper)
@@ -33,8 +33,9 @@
 - `--border-strong`: `rgba(28, 30, 36, 0.35)`
 - `--text-primary`: `#1A1D24` (Deep graphite lead)
 - `--text-secondary`: `#4E5563`
-- `--text-muted`: `#7A8291`
-- `--accent-gold`: `#B8861B` (Darkened ochre gold for WCAG contrast on light paper)
+- `--text-muted`: `#5F6775`
+- `--accent-gold`: `#7F5B0E` (Dark ochre for text and lines, 4.5:1 on light paper)
+- `--gold-fill`: `#B8861B` (Ochre for solid fills under dark text)
 - `--accent-ink`: `#2653C2` (Classic blue ballpoint ink)
 
 ## 3. Typography & Bilingual Micro-Headers

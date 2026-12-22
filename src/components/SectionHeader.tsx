@@ -43,7 +43,7 @@ export function SectionHeader({ index, title, tamilTitle, note }: SectionHeaderP
           </span>
           <span
             className="font-tamil text-sm font-normal sm:text-[15px]"
-            style={{ color: 'var(--text-primary)', opacity: 0.55 }}
+            style={{ color: 'var(--text-primary)', opacity: 0.72 }}
           >
             {tamilTitle}
           </span>
