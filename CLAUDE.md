@@ -34,7 +34,7 @@ npm run typecheck && npm run build && npx wrangler pages deploy dist --project-n
 - `src/components/`: one file per section, plus the interactive widgets
 - `src/lazyOverlay.ts`, `src/hooks/useDialogFocus.ts`: every full-screen overlay is lazy-loaded; the drawer, palette and lightbox also trap focus. Do the same for new ones.
 - `public/assets/`: resume PDF, hero image, sketches. Project clips and screenshots are in `public/assets/work/`.
-- `public/_headers`: security and cache rules
+- `public/_headers`: security and cache rules. `public/404.html`: the not-found page
 
 Places that repeat project facts, so update them together: `src/data/projects.ts`, `ShippedWork.tsx`, `CommandPalette.tsx`, `Hero.tsx`, `index.html` meta tags.
 The MVIT World map in `src/data/campusMap.ts` is redrawn from that repo's `docs/CAMPUS_BLUEPRINT.md` and `src/core/world/layout.ts`.
@@ -83,6 +83,7 @@ Two themes. Orbit Dark is the default; Sketch Light is `data-theme="sketch"` on 
 - Clips: H.264, `yuv420p`, no audio, 1.5 MB at most, with a WebP poster. Cloudflare Pages ignores byte ranges, which stops Safari streaming video, so `WorldStage.tsx` fetches each clip whole and plays it from memory. A plain `<video src>` will not play on iPhones.
 - Charts plot saved results from the notebooks. Never invent a curve.
 - `/assets/*` is cached as immutable for a year. When a file's content changes, give it a new name. The resume PDF is the exception (one hour).
+- Keep `public/404.html`. Without it Cloudflare answers a missing file with the home page and the year-long cache, so a visit during a deploy can leave a browser with a broken site.
 
 ## Before shipping
 

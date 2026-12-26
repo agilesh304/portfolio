@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found · Agilesh S</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root {
+        --bg-canvas: #0b0d13;
+        --text-primary: #eceff4;
+        --text-muted: #7a8698;
+        --accent-gold: #e8b949;
+      }
+      [data-theme='sketch'] {
+        --bg-canvas: #f4f0e6;
+        --text-primary: #1a1d24;
+        --text-muted: #5f6775;
+        --accent-gold: #7f5b0e;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        box-sizing: border-box;
+        background: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: Inter, system-ui, sans-serif;
+      }
+      h1 {
+        margin: 0;
+        font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+        font-size: 28px;
+      }
+      p {
+        margin: 12px 0 24px;
+        color: var(--text-muted);
+      }
+      a {
+        color: var(--accent-gold);
+        text-underline-offset: 4px;
+      }
+    </style>
+    <script>
+      try {
+        if (localStorage.getItem('silent-orbit-theme') === 'sketch') {
+          document.documentElement.dataset.theme = 'sketch';
+        }
+      } catch (error) {
+        // Storage blocked: stay on the default theme
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p>That address doesn’t lead anywhere on this site.</p>
+      <a href="/">Go to the portfolio</a>
+    </main>
+  </body>
+</html>
