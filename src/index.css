@@ -18,6 +18,7 @@
   --accent-gold: #E8B949;
   --gold-fill: #E8B949;
   --accent-ink: #5B88F3;
+  --chart-gold: #C49226;
 
   /* Derived surface helpers */
   --nav-backdrop: rgba(11, 13, 19, 0.84);
@@ -51,6 +52,7 @@
   --accent-gold: #7F5B0E;
   --gold-fill: #B8861B;
   --accent-ink: #2653C2;
+  --chart-gold: #AD7D16;
 
   /* Derived surface helpers */
   --nav-backdrop: rgba(244, 240, 230, 0.88);
@@ -170,63 +172,27 @@
   }
 }
 
-/* Hero Silhouette Duotone Treatments (DESIGN_SPEC.md §4 + Part A Polish) */
+/* Hero photo: the window light, nudged from green-yellow towards the accent gold */
 .hero-silhouette-frame {
   background-color: #0B0D13;
 }
 
-[data-theme="sketch"] .hero-silhouette-frame {
-  background-color: #F4F0E6;
-}
-
 .hero-silhouette-img {
-  filter: grayscale(100%) contrast(1.28) brightness(0.56);
-  transition: filter 280ms ease;
+  filter: hue-rotate(-13deg) saturate(0.86) brightness(0.94);
 }
 
 [data-theme="sketch"] .hero-silhouette-img {
-  filter: grayscale(100%) contrast(1.32) brightness(0.96);
-  mix-blend-mode: multiply;
+  filter: hue-rotate(-13deg) saturate(0.72) brightness(1.04);
 }
 
-/* Overlay Layer 1: Warm Observatory Tint (muted amber-gold + deep midnight blue) */
-.hero-silhouette-observatory-tint {
-  background: radial-gradient(
-    circle at 54% 48%,
-    rgba(232, 185, 73, 0.28) 0%,
-    rgba(76, 124, 240, 0.12) 48%,
-    rgba(11, 13, 19, 0.78) 100%
-  );
-  mix-blend-mode: hard-light;
-  opacity: 0.72;
-  transition: opacity 240ms ease;
-}
-
-.hero-silhouette-observatory-color {
-  background: radial-gradient(
-    circle at 54% 48%,
-    rgba(232, 185, 73, 0.34) 0%,
-    rgba(76, 124, 240, 0.22) 52%,
-    rgba(11, 13, 19, 0.82) 100%
-  );
-  mix-blend-mode: color;
-  opacity: 0.9;
-  transition: opacity 240ms ease;
-}
-
-[data-theme="sketch"] .hero-silhouette-observatory-tint,
-[data-theme="sketch"] .hero-silhouette-observatory-color {
-  opacity: 0;
-}
-
-/* Overlay Layer 2: Edge Vignette + Fine Film Grain */
+/* Edge vignette and fine film grain */
 .hero-silhouette-vignette {
   box-shadow: inset 0 0 48px rgba(11, 13, 19, 0.85);
   transition: box-shadow 240ms ease, opacity 240ms ease;
 }
 
 [data-theme="sketch"] .hero-silhouette-vignette {
-  box-shadow: inset 0 0 36px rgba(244, 240, 230, 0.55);
+  box-shadow: none;
 }
 
 .hero-silhouette-grain {
@@ -240,19 +206,18 @@
   mix-blend-mode: multiply;
 }
 
-/* Subtle warm paper vignette in Sketch Light mode */
-.hero-silhouette-paper-wash {
-  background: radial-gradient(
-    ellipse at center,
-    transparent 55%,
-    rgba(244, 240, 230, 0.45) 100%
-  );
-  opacity: 0;
-  transition: opacity 240ms ease;
+/* Text over photos and clips. The media is always dark at the bottom, so this does not follow the theme. */
+.media-scrim {
+  background: linear-gradient(to top, rgba(11, 13, 19, 0.88), rgba(11, 13, 19, 0.55) 45%, transparent);
 }
 
-[data-theme="sketch"] .hero-silhouette-paper-wash {
-  opacity: 1;
+/* Bright screenshots sit a little quieter on the dark theme */
+.media-shot {
+  filter: brightness(0.92);
+}
+
+[data-theme="sketch"] .media-shot {
+  filter: none;
 }
 
 /* Lightbox proportion grid: square cells, eight across the drawing */

@@ -23,7 +23,7 @@ export interface ArchitectureNode {
   detail: string;
 }
 
-export type CaseStudyId = 'mvit-world' | 'mvit-code' | 'nfc-menu';
+export type CaseStudyId = 'mvit-world' | 'mvit-code' | 'nfc-menu' | 'upi-intelligence';
 
 export interface CaseStudyContent {
   id: CaseStudyId;
@@ -31,6 +31,8 @@ export interface CaseStudyContent {
   title: string;
   subtitle: string;
   role: string;
+  /** Heading over `role`. Defaults to ROLE. */
+  roleLabel?: string;
   timeline: string;
   overview: string;
   problemStatement: string;
@@ -49,7 +51,7 @@ export interface CaseStudyContent {
 export const WORLD_FEATURES: string[] = [
   'Procedural 3D campus, from the Main Block to the Sports Ground',
   'One shared campus room, designed for about 50 players',
-  'Ground League in 4v4, 2v2 and 1v1, plus Bench Dodge 1v1',
+  'Ground League in 4v4, 2v2 and 1v1, plus Pen Fight and Bench Dodge',
   'Touch controls, multi-mood soundtrack, installable on phones',
 ];
 
@@ -64,11 +66,20 @@ export const WORLD_STACK: string[] = [
 ];
 
 export const MVIT_FEATURES: string[] = [
-  'Coding performance dashboards',
-  'Department rankings & leaderboards',
-  'Student profiles & instant search',
-  'Multi-platform profile sync',
+  'Reads LeetCode, SkillRack, CodeChef, HackerRank and GitHub',
+  'A robot that gains a part at 100, 300, 500, 800 and 1,000 solved',
+  'Student and department rankings, with profile search',
 ];
+
+/** Read from the public ranks page. Update the date with the numbers. */
+export const MVIT_FACTS = {
+  asOf: '26 Dec 2026',
+  items: [
+    { value: '74', label: 'students ranked' },
+    { value: '13', label: 'departments' },
+    { value: '38,754', label: 'problems solved' },
+  ],
+};
 
 export const MVIT_STACK: string[] = ['React', 'Python', 'FastAPI', 'Supabase'];
 
@@ -223,7 +234,9 @@ export const CAFE_MENU_ITEMS: CafeMenuItem[] = [
 
 export const NFC_STACK: string[] = ['React', 'Firebase', 'Firestore', 'NFC'];
 
-export const NEET_STACK: string[] = ['HTML', 'CSS', 'JavaScript', 'Service Worker', 'PWA'];
+export const NEET_STACK: string[] = ['HTML', 'CSS', 'JavaScript', 'Service Worker'];
+
+export const UPI_STACK: string[] = ['Python', 'FastAPI', 'SQLite', 'JavaScript'];
 
 export const CASE_STUDIES: Record<CaseStudyId, CaseStudyContent> = {
   'mvit-world': {
@@ -287,7 +300,7 @@ export const CASE_STUDIES: Record<CaseStudyId, CaseStudyContent> = {
     overview:
       'MVIT CODE centralizes competitive programming and coding platform activity across Manakula Vinayagar Institute of Technology, giving students and faculty a single place to inspect verified profiles, department-wise standings, and campus leaderboards.',
     problemStatement:
-      'Student coding progress was fragmented across LeetCode, CodeChef, and HackerRank with no unified campus view, forcing manual spreadsheet tracking during placement prep and project expos.',
+      'Student coding progress was fragmented across LeetCode, SkillRack, CodeChef, HackerRank and GitHub with no unified campus view, forcing manual spreadsheet tracking during placement prep and project expos.',
     architectureSummary:
       'A decoupled client-API-database architecture built so platform profile sync jobs and relational department ranking queries run cleanly on the backend.',
     architectureNodes: [
@@ -325,10 +338,6 @@ export const CASE_STUDIES: Record<CaseStudyId, CaseStudyContent> = {
         label: 'Visit Live App',
         href: 'https://bb-campus-platform.vercel.app/',
         primary: true,
-      },
-      {
-        label: 'GitHub Profile',
-        href: 'https://github.com/agilesh304',
       },
     ],
   },
@@ -377,10 +386,56 @@ export const CASE_STUDIES: Record<CaseStudyId, CaseStudyContent> = {
       'The ~30% faster order processing and ~80% reduction in kitchen miscommunication are estimated workflow impacts observed during prototype testing—not audited long-term restaurant production metrics.',
     links: [
       {
-        label: 'GitHub Profile',
-        href: 'https://github.com/agilesh304',
+        label: 'View Source',
+        href: 'https://github.com/agilesh304/NFC-Restaurant-menu',
         primary: true,
       },
     ],
+  },
+  'upi-intelligence': {
+    id: 'upi-intelligence',
+    eyebrow: 'PROTOTYPE · 2026',
+    title: 'UPI Intelligence',
+    subtitle: 'Sorting UPI Payments From Bank SMS Alerts',
+    role: 'Unisys Innovation Program (UIP 17)',
+    roleLabel: 'BUILT FOR',
+    timeline: 'Prototype, not deployed',
+    overview:
+      'UPI Intelligence reads the text of a bank SMS and works out what the payment was for. It pulls out the amount, the payee, the UPI ID and the merchant code, then files the payment under a category such as Food, Travel or Rent.',
+    problemStatement:
+      'A bank alert says who was paid and how much, but not what it was for. Tagging every small UPI payment by hand gets tedious, so this only asks when it is not sure.',
+    architectureSummary:
+      'Three checks run in order, from the most certain to the least. The first one that matches decides the category.',
+    architectureNodes: [
+      {
+        step: '01 · READ',
+        title: 'SMS Parser',
+        detail: 'Finds the amount, payee, UPI ID and four-digit merchant category code in the message.',
+      },
+      {
+        step: '02 · KNOWN PAYEE',
+        title: 'Learning Ledger (SQLite)',
+        detail: 'If this UPI ID was tagged before, the saved category is used again.',
+      },
+      {
+        step: '03 · MERCHANT CODE',
+        title: 'Code Lookup',
+        detail: 'A known merchant code decides on its own. 5812, for example, is a restaurant.',
+      },
+      {
+        step: '04 · KEYWORDS',
+        title: 'Weighted Keywords',
+        detail: 'Words such as “metro” or “groceries” score each category. If nothing matches, the user is asked to tag it.',
+      },
+    ],
+    evolutionTitle: 'Design Decisions & Trade-offs',
+    evolutionPoints: [
+      'It uses rules, not a trained model. Every result carries the check that produced it, so a wrong category is easy to trace.',
+      'A tag from the user is saved against the UPI ID, so the next payment to the same payee is sorted without asking.',
+      'Trade-off: the parser is written around a few SMS formats. Banks word their alerts differently, so each new format may need its own pattern.',
+    ],
+    honestScope:
+      'This is a prototype. The demo screen plays through sample messages with scripted results and is not connected to the FastAPI backend yet. Accuracy has not been measured, so no figure is given.',
+    links: [],
   },
 };

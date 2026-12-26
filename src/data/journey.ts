@@ -74,7 +74,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     id: 'btech-aiml',
     date: '2023 – 2027',
     title: 'B.Tech AI & Machine Learning · ByteBreakers Lead',
-    organization: 'MVIT, Puducherry · 8.86 CGPA (up to 6th Semester)',
+    organization: 'MVIT, Puducherry · 8.85 CGPA (up to 6th Semester)',
     description: 'Leading student-built campus software initiatives.',
     flagship: true,
   },

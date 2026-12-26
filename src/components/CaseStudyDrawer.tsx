@@ -3,10 +3,14 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight, ShieldCheck, X } from 'lucide-react';
 import type { CaseStudyContent } from '../data/projects';
 import { useDialogFocus } from '../hooks/useDialogFocus';
+import type { ThemeMode } from '../types/theme';
+import { CampusMapWidget } from './CampusMapWidget';
+import { MvitLeaderboardWidget } from './MvitLeaderboardWidget';
 import { NfcFlowWidget } from './NfcFlowWidget';
 
 interface CaseStudyDrawerProps {
   study: CaseStudyContent | null;
+  theme: ThemeMode;
   onClose: () => void;
 }
 
@@ -19,7 +23,7 @@ const TABS: { id: DrawerTab; label: string }[] = [
   { id: 'evolution', label: 'Evolution & Trade-offs' },
 ];
 
-export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
+export function CaseStudyDrawer({ study, theme, onClose }: CaseStudyDrawerProps) {
   const prefersReducedMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<DrawerTab>('all');
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -182,7 +186,7 @@ export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
                         className="font-mono text-[10px] uppercase tracking-[0.12em]"
                         style={{ color: 'var(--text-muted)' }}
                       >
-                        OWNERSHIP
+                        {study.roleLabel ?? 'ROLE'}
                       </div>
                       <div
                         className="mt-1 text-xs font-medium sm:text-[13px]"
@@ -227,6 +231,18 @@ export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
                       {study.problemStatement}
                     </p>
                   </div>
+                </section>
+              )}
+
+              {study.id === 'mvit-world' && showSection('overview') && (
+                <section aria-label="Interactive campus map">
+                  <CampusMapWidget theme={theme} />
+                </section>
+              )}
+
+              {study.id === 'mvit-code' && showSection('overview') && (
+                <section aria-label="Sample leaderboard">
+                  <MvitLeaderboardWidget />
                 </section>
               )}
 

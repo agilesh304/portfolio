@@ -2,15 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { LIVE_URLS } from '../data/profile';
-import type { ThemeMode } from '../types/theme';
 
 interface HeroProps {
-  theme: ThemeMode;
   onNotify: (message: string) => void;
 }
 
 const PROOF_ITEMS = [
-  { label: 'ACADEMIC', value: '8.86 CGPA', gold: true },
+  { label: 'ACADEMIC', value: '8.85 CGPA', gold: true },
   { label: 'GRADUATION', value: 'Class of 2027', gold: false },
   { label: 'NATIONAL', value: 'UIP 17 Shortlisted', gold: false },
   { label: 'INSTITUTION', value: 'MVIT, Puducherry', gold: false },
@@ -22,21 +20,10 @@ const LIVE_LINKS = [
   { label: 'MVIT CODE', href: LIVE_URLS.mvitCode },
 ];
 
-export function Hero({ theme, onNotify }: HeroProps) {
+export function Hero({ onNotify }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
-
-  const frameRef = useRef<HTMLDivElement | null>(null);
-  const [pointerSpot, setPointerSpot] = useState<{
-    active: boolean;
-    x: number;
-    y: number;
-  }>({
-    active: false,
-    x: 50,
-    y: 48,
-  });
 
   useEffect(() => {
     return () => {
@@ -79,23 +66,6 @@ export function Hero({ theme, onNotify }: HeroProps) {
         block: 'start',
       });
     }
-  };
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || event.pointerType === 'touch') {
-      return;
-    }
-    const rect = frameRef.current?.getBoundingClientRect();
-    if (!rect || rect.width === 0 || rect.height === 0) {
-      return;
-    }
-    const xPct = Math.min(100, Math.max(0, ((event.clientX - rect.left) / rect.width) * 100));
-    const yPct = Math.min(100, Math.max(0, ((event.clientY - rect.top) / rect.height) * 100));
-    setPointerSpot({ active: true, x: xPct, y: yPct });
-  };
-
-  const handlePointerLeave = () => {
-    setPointerSpot((prev) => ({ ...prev, active: false }));
   };
 
   const enterAnimation = prefersReducedMotion
@@ -204,24 +174,8 @@ export function Hero({ theme, onNotify }: HeroProps) {
               }}
             >
               <div
-                ref={frameRef}
-                onPointerMove={handlePointerMove}
-                onPointerLeave={handlePointerLeave}
-                className="hero-silhouette-frame relative aspect-[16/9] w-full overflow-hidden lg:aspect-[16/10]"
+                className="hero-silhouette-frame relative aspect-[16/9] w-full overflow-hidden lg:aspect-[5/4]"
               >
-                {/* Interactive 180px radial gold spotlight behind glass in Orbit Dark */}
-                {theme === 'orbit' && !prefersReducedMotion && (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
-                    style={{
-                      opacity: pointerSpot.active ? 1 : 0,
-                      background: `radial-gradient(180px circle at ${pointerSpot.x}% ${pointerSpot.y}%, rgba(232, 185, 73, 0.14), transparent 72%)`,
-                      mixBlendMode: 'screen',
-                    }}
-                  />
-                )}
-
                 <img
                   src="/assets/hero-silhouette-1600.webp"
                   alt="Silhouette of Agilesh S looking out a gridded window in Puducherry"
@@ -230,17 +184,7 @@ export function Hero({ theme, onNotify }: HeroProps) {
                   className="hero-silhouette-img h-full w-full object-cover object-[50%_46%]"
                 />
 
-                {/* Overlay Layer 1: Warm Observatory Tint (Orbit Dark) */}
-                <div
-                  aria-hidden="true"
-                  className="hero-silhouette-observatory-color pointer-events-none absolute inset-0"
-                />
-                <div
-                  aria-hidden="true"
-                  className="hero-silhouette-observatory-tint pointer-events-none absolute inset-0"
-                />
-
-                {/* Overlay Layer 2: Edge Vignette + Fine Film Grain */}
+                {/* Edge vignette and fine film grain */}
                 <div
                   aria-hidden="true"
                   className="hero-silhouette-vignette pointer-events-none absolute inset-0 z-20"
@@ -248,12 +192,6 @@ export function Hero({ theme, onNotify }: HeroProps) {
                 <div
                   aria-hidden="true"
                   className="hero-silhouette-grain pointer-events-none absolute inset-0 z-20"
-                />
-
-                {/* Sketch Light Paper Wash */}
-                <div
-                  aria-hidden="true"
-                  className="hero-silhouette-paper-wash pointer-events-none absolute inset-0 z-20"
                 />
               </div>
             </figure>
@@ -349,7 +287,7 @@ export function Hero({ theme, onNotify }: HeroProps) {
 
           {/* 4-Column Proof Strip: 2x2 boxed telemetry grid on mobile, clean 4-col hairline row on lg+ */}
           <dl
-            className="hero-proof-strip mt-6 grid w-full grid-cols-2 gap-3 rounded-xl border p-3.5 lg:mt-10 lg:grid-cols-4 lg:gap-4 lg:rounded-none lg:border-0 lg:border-t lg:p-0 lg:pt-6"
+            className="hero-proof-strip mt-6 grid w-full grid-cols-2 gap-3 rounded-xl border p-3.5 lg:mt-10 lg:grid-cols-[repeat(4,auto)] lg:gap-4 lg:rounded-none lg:border-0 lg:border-t lg:p-0 lg:pt-6"
             style={{
               borderColor: 'var(--border-subtle)',
             }}

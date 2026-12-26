@@ -119,7 +119,7 @@ export function CommandPalette({
         group: 'Navigate',
         label: '01 · Shipped Work',
         hint: 'Jump',
-        keywords: 'shipped work projects mvit world mvit code nfc menu neet pace',
+        keywords: 'shipped work projects mvit world mvit code nfc menu neet pace upi intelligence',
         icon: 'nav',
         action: () => jumpTo('#work'),
       },

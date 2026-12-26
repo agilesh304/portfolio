@@ -1,7 +1,7 @@
 # DESIGN_SPEC.md — Agilesh S ("SILENT ORBIT")
 
 ## 1. Core Identity & Design Philosophy
-- **Subject:** Agilesh S — B.Tech AI & Machine Learning student at Manakula Vinayagar Institute of Technology (MVIT), Puducherry (Class of 2027, CGPA: 8.86).
+- **Subject:** Agilesh S — B.Tech AI & Machine Learning student at Manakula Vinayagar Institute of Technology (MVIT), Puducherry (Class of 2027, CGPA: 8.85).
 - **Aesthetic Concept:** "Silent Orbit" — a calm fusion of a hand-drawn graphite proportion sketchbook and a deep-space star chart.
 - **Audience Priority:** Recruiters and hiring engineers first (instant scan, verified links, 1-click resume, zero clutter), creative builders on X/Twitter second (tactile craft, interactive mini-demos, authentic sketchbook).
 - **Strict Anti-Generic Rules:**
@@ -59,7 +59,7 @@
 - **Name:** Agilesh S
 - **Headline:** Quiet observer. Real-world builder.
 - **Subhead:** B.Tech AI & ML student at MVIT, Puducherry (Class of 2027). I sketch ideas on paper and build practical software & ML systems through code and AI.
-- **Key Proof Strip:** `8.86 CGPA` · `Class of 2027` · `UIP 17 Shortlisted` · `Puducherry, IN`
+- **Key Proof Strip:** `8.85 CGPA` · `Class of 2027` · `UIP 17 Shortlisted` · `Puducherry, IN`
 - **Coordinates:** `11.94°N · 79.80°E`
 - **Public Links (NO phone number):**
   - Email: `agilesh304@gmail.com` (1-click copy + mailto)

@@ -161,8 +161,8 @@ export function App() {
         />
 
         <main className="w-full min-w-0 flex-1">
-          <Hero theme={theme} onNotify={showNotice} />
-          <ShippedWork theme={theme} onOpenCaseStudy={setActiveCaseStudyId} />
+          <Hero onNotify={showNotice} />
+          <ShippedWork onOpenCaseStudy={setActiveCaseStudyId} />
           <MlLab />
           <JourneySection />
           <SketchbookSection theme={theme} onSelectSketch={setLightboxIndex} />
@@ -180,7 +180,7 @@ export function App() {
       {/* Overlays load on demand */}
       <Suspense fallback={null}>
         {drawerMounted && (
-          <CaseStudyDrawer study={activeCaseStudy} onClose={handleCloseCaseStudy} />
+          <CaseStudyDrawer study={activeCaseStudy} theme={theme} onClose={handleCloseCaseStudy} />
         )}
       </Suspense>
       <Suspense fallback={null}>
