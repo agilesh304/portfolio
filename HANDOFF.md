@@ -30,6 +30,7 @@ Internship dates on it come from the certificates: Shell Feb–Mar 2025, Microso
 
 | Date | Commit | Change |
 | --- | --- | --- |
+| 2026-12-26 | `49a4883` | Not-found page added, so a file missing during a deploy is no longer cached for a year |
 | 2026-12-26 | `29e8e99` | NFC demo and case study now match the app: the customer types the table number and picks items, no quantities |
 | 2026-12-26 | `0c8e644` | Redesign with real project previews, notebook charts, UPI Intelligence added, CGPA corrected to 8.85 |
 | 2026-12-22 | `0367cd2` | Tech stack regrouped to match the resume, MVIT World role and focus areas reworded, resume updated |
