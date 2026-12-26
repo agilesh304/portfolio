@@ -13,8 +13,8 @@ export interface LeaderboardEntry {
 export interface CafeMenuItem {
   id: string;
   name: string;
-  tag: string;
   price: number;
+  minutes: number;
 }
 
 export interface ArchitectureNode {
@@ -227,9 +227,9 @@ export const LEADERBOARD_SAMPLE_DATA: LeaderboardEntry[] = [
 ];
 
 export const CAFE_MENU_ITEMS: CafeMenuItem[] = [
-  { id: 'filter-coffee', name: 'Filter Coffee', tag: 'Hot Brass Tumbler', price: 40 },
-  { id: 'masala-dosa', name: 'Masala Dosa', tag: 'Crisp · Chutney Trio', price: 85 },
-  { id: 'ghee-roast', name: 'Ghee Roast', tag: 'Golden · Clarified', price: 110 },
+  { id: 'filter-coffee', name: 'Filter Coffee', price: 40, minutes: 5 },
+  { id: 'masala-dosa', name: 'Masala Dosa', price: 85, minutes: 12 },
+  { id: 'ghee-roast', name: 'Ghee Roast', price: 110, minutes: 15 },
 ];
 
 export const NFC_STACK: string[] = ['React', 'Firebase', 'Firestore', 'NFC'];
@@ -349,7 +349,7 @@ export const CASE_STUDIES: Record<CaseStudyId, CaseStudyContent> = {
     role: 'Team Leader',
     timeline: 'Mar – Apr 2025',
     overview:
-      'A contactless dining workflow pairing physical NFC table tags with a lightweight React + Firebase web menu so diners scan once, submit itemized orders in seconds, and stream tickets straight to the kitchen display.',
+      'A contactless ordering prototype. An NFC tag on the table opens a React and Firebase menu in the phone’s browser, the customer orders there, and the ticket appears on the kitchen display.',
     problemStatement:
       'Printed menus wear out, updates require reprints, and verbal or handwritten order relays between tables and kitchen counters create bottlenecks and order mix-ups during peak hours.',
     architectureSummary:
@@ -358,22 +358,22 @@ export const CASE_STUDIES: Record<CaseStudyId, CaseStudyContent> = {
       {
         step: '01 · HARDWARE',
         title: 'Table NFC Tag (NDEF)',
-        detail: 'Encodes table identifier URL; tapping opens the browser menu with no app install.',
+        detail: 'Holds the menu’s web link. Tapping it opens the menu in the browser with no app install.',
       },
       {
         step: '02 · FRONTEND',
         title: 'React Mobile Web Menu',
-        detail: 'Renders live items, quantities, and cart state bound to the scanned table ID.',
+        detail: 'The customer enters the table number, picks items, and sees the bill and average cooking time.',
       },
       {
         step: '03 · REALTIME DB',
         title: 'Firebase / Firestore',
-        detail: 'Writes structured order documents with timestamp and table metadata.',
+        detail: 'Stores each order with its table number, items, status and time.',
       },
       {
         step: '04 · OPERATIONS',
         title: 'Kitchen Display Queue',
-        detail: 'Subscribes to live Firestore snapshots to display incoming KOT tickets immediately.',
+        detail: 'Listens for new orders and shows them immediately. Staff move each one from Pending to Cooking to Ready to Serve.',
       },
     ],
     evolutionTitle: 'Design Decisions & Trade-offs',

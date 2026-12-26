@@ -2,33 +2,32 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
   ChefHat,
   Pause,
   Play,
   Plus,
-  Minus,
   Smartphone,
   Wifi,
 } from 'lucide-react';
 import { CAFE_MENU_ITEMS } from '../data/projects';
 
+const SAMPLE_ORDER = ['filter-coffee', 'masala-dosa'];
+
 const STEPS = [
   { id: 0, short: '01 TAP', label: '01 · Tap NFC' },
-  { id: 1, short: '02 MENU', label: '02 · Digital Menu' },
-  { id: 2, short: '03 SYNC', label: '03 · Order Placed' },
-  { id: 3, short: '04 KOT', label: '04 · Kitchen Synced' },
+  { id: 1, short: '02 ORDER', label: '02 · Menu and Order' },
+  { id: 2, short: '03 SAVED', label: '03 · Order Saved' },
+  { id: 3, short: '04 COOK', label: '04 · Kitchen Display' },
 ];
 
 export function NfcFlowWidget() {
   const prefersReducedMotion = useReducedMotion();
   const [step, setStep] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
-  const [cart, setCart] = useState<Record<string, number>>({
-    'filter-coffee': 1,
-    'masala-dosa': 1,
-    'ghee-roast': 0,
-  });
+  const [table, setTable] = useState('7');
+  const [picked, setPicked] = useState<string[]>(SAMPLE_ORDER);
 
   useEffect(() => {
     if (!autoPlay) {
@@ -40,31 +39,26 @@ export function NfcFlowWidget() {
     return () => window.clearInterval(timer);
   }, [autoPlay]);
 
-  const updateQty = (id: string, delta: number) => {
-    setCart((prev) => {
-      const nextQty = Math.max(0, Math.min(5, (prev[id] ?? 0) + delta));
-      return { ...prev, [id]: nextQty };
-    });
+  const toggleItem = (id: string) => {
+    setPicked((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   };
 
   const selectedItems = useMemo(
-    () => CAFE_MENU_ITEMS.filter((item) => (cart[item.id] ?? 0) > 0),
-    [cart],
+    () => CAFE_MENU_ITEMS.filter((item) => picked.includes(item.id)),
+    [picked],
   );
+  const totalAmount = selectedItems.reduce((sum, item) => sum + item.price, 0);
+  const averageTime = selectedItems.length
+    ? Math.round(selectedItems.reduce((sum, item) => sum + item.minutes, 0) / selectedItems.length)
+    : 0;
+  const canOrder = table !== '' && selectedItems.length > 0;
 
-  const totalAmount = useMemo(
-    () =>
-      CAFE_MENU_ITEMS.reduce(
-        (sum, item) => sum + item.price * (cart[item.id] ?? 0),
-        0,
-      ),
-    [cart],
-  );
-
-  const totalCount = useMemo(
-    () => Object.values(cart).reduce((sum, qty) => sum + qty, 0),
-    [cart],
-  );
+  // The stepper can jump past the menu, so the later steps always have an order to show.
+  const orderedItems = canOrder
+    ? selectedItems
+    : CAFE_MENU_ITEMS.filter((item) => SAMPLE_ORDER.includes(item.id));
+  const orderTotal = orderedItems.reduce((sum, item) => sum + item.price, 0);
+  const orderTable = canOrder ? table : '7';
 
   const handleStepSelect = (index: number) => {
     setAutoPlay(false);
@@ -97,14 +91,14 @@ export function NfcFlowWidget() {
             className="font-mono text-[10px] font-medium tracking-[0.06em]"
             style={{ color: 'var(--text-muted)' }}
           >
-            Interactive Flow
+            Sample order
           </span>
 
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setAutoPlay((prev) => !prev)}
-              className="inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors duration-150 cursor-pointer"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors duration-150 cursor-pointer"
               style={{
                 borderColor: autoPlay ? 'var(--border-strong)' : 'var(--border-subtle)',
                 backgroundColor: autoPlay ? 'var(--gold-wash)' : 'var(--bg-canvas)',
@@ -118,7 +112,7 @@ export function NfcFlowWidget() {
             <button
               type="button"
               onClick={handleNextStep}
-              className="inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors duration-150 cursor-pointer"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors duration-150 cursor-pointer"
               style={{
                 borderColor: 'var(--border-subtle)',
                 backgroundColor: 'var(--bg-canvas)',
@@ -213,15 +207,15 @@ export function NfcFlowWidget() {
                   color: 'var(--text-primary)',
                 }}
               >
-                TABLE #07 · TAP PHONE
+                TAP PHONE ON TAG
               </div>
 
               <p
                 className="mt-2.5 max-w-xs text-xs leading-relaxed"
                 style={{ color: 'var(--text-secondary)' }}
               >
-                NDEF NFC tag launches the table-bound React menu directly in the mobile browser—no
-                app install required.
+                The tag holds the menu&rsquo;s web link, so the phone opens it in the browser. No app
+                to install.
               </p>
             </motion.div>
           )}
@@ -246,23 +240,33 @@ export function NfcFlowWidget() {
                   className="flex items-center justify-between border-b px-3.5 py-2"
                   style={{ borderColor: 'var(--border-subtle)' }}
                 >
-                  <span
+                  <label
+                    htmlFor="nfc-table"
                     className="font-mono text-[10px] uppercase tracking-[0.1em]"
                     style={{ color: 'var(--accent-gold)' }}
                   >
-                    TABLE #07 · LIVE MENU
-                  </span>
-                  <span
-                    className="font-mono text-[10px]"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    Tap + / − to test
-                  </span>
+                    Table number
+                  </label>
+                  <input
+                    id="nfc-table"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={2}
+                    autoComplete="off"
+                    value={table}
+                    onChange={(event) => setTable(event.target.value.replace(/\D/g, ''))}
+                    className="w-14 rounded-sm border px-2 py-1 text-center font-mono text-base tabular-nums sm:text-xs"
+                    style={{
+                      borderColor: 'var(--border-strong)',
+                      backgroundColor: 'var(--bg-canvas)',
+                      color: 'var(--text-primary)',
+                    }}
+                  />
                 </div>
 
                 <div className="px-3.5">
                   {CAFE_MENU_ITEMS.map((item, idx) => {
-                    const qty = cart[item.id] ?? 0;
+                    const added = picked.includes(item.id);
                     return (
                       <div
                         key={item.id}
@@ -282,46 +286,25 @@ export function NfcFlowWidget() {
                             className="font-mono text-[10px]"
                             style={{ color: 'var(--text-muted)' }}
                           >
-                            {item.tag} · ₹{item.price}
+                            ₹{item.price} · {item.minutes} min
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            aria-label={`Remove ${item.name}`}
-                            onClick={() => updateQty(item.id, -1)}
-                            className="flex h-6 w-6 items-center justify-center rounded-sm border cursor-pointer"
-                            style={{
-                              borderColor: 'var(--border-subtle)',
-                              backgroundColor: 'var(--bg-canvas)',
-                              color: 'var(--text-secondary)',
-                            }}
-                          >
-                            <Minus className="h-3 w-3" />
-                          </button>
-
-                          <span
-                            className="w-5 text-center font-mono text-xs tabular-nums"
-                            style={{ color: 'var(--text-primary)' }}
-                          >
-                            {qty}
-                          </span>
-
-                          <button
-                            type="button"
-                            aria-label={`Add ${item.name}`}
-                            onClick={() => updateQty(item.id, 1)}
-                            className="flex h-6 w-6 items-center justify-center rounded-sm border cursor-pointer"
-                            style={{
-                              borderColor: qty > 0 ? 'var(--border-strong)' : 'var(--border-subtle)',
-                              backgroundColor: qty > 0 ? 'var(--gold-wash)' : 'var(--bg-canvas)',
-                              color: qty > 0 ? 'var(--accent-gold)' : 'var(--text-primary)',
-                            }}
-                          >
-                            <Plus className="h-3 w-3" />
-                          </button>
-                        </div>
+                        <button
+                          type="button"
+                          aria-pressed={added}
+                          aria-label={`Add ${item.name}`}
+                          onClick={() => toggleItem(item.id)}
+                          className="inline-flex h-7 w-[4.75rem] shrink-0 items-center justify-center gap-1 rounded-sm border font-mono text-[10px] cursor-pointer"
+                          style={{
+                            borderColor: added ? 'var(--border-strong)' : 'var(--border-subtle)',
+                            backgroundColor: added ? 'var(--gold-wash)' : 'var(--bg-canvas)',
+                            color: added ? 'var(--accent-gold)' : 'var(--text-primary)',
+                          }}
+                        >
+                          {added ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
+                          <span>{added ? 'Added' : 'Add'}</span>
+                        </button>
                       </div>
                     );
                   })}
@@ -332,14 +315,15 @@ export function NfcFlowWidget() {
                   style={{ borderColor: 'var(--border-subtle)' }}
                 >
                   <div className="font-mono text-xs tabular-nums" style={{ color: 'var(--text-primary)' }}>
-                    {totalCount} {totalCount === 1 ? 'item' : 'items'} ·{' '}
                     <span style={{ color: 'var(--accent-gold)' }}>₹{totalAmount}</span>
+                    {averageTime > 0 && ` · avg. ${averageTime} min`}
                   </div>
 
                   <button
                     type="button"
+                    disabled={!canOrder}
                     onClick={() => handleStepSelect(2)}
-                    className="inline-flex items-center gap-1 rounded-sm px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-sm px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                     style={{
                       backgroundColor: 'var(--cta-primary-bg)',
                       color: 'var(--cta-primary-text)',
@@ -380,13 +364,13 @@ export function NfcFlowWidget() {
                         className="font-display text-sm font-semibold"
                         style={{ color: 'var(--text-primary)' }}
                       >
-                        Order #204 synced to Firestore
+                        Order saved to Firestore
                       </div>
                       <div
                         className="font-mono text-[10px] uppercase tracking-[0.08em]"
                         style={{ color: 'var(--accent-gold)' }}
                       >
-                        DEMO ORDER · TABLE #07
+                        SAMPLE ORDER · TABLE {orderTable}
                       </div>
                     </div>
                   </div>
@@ -401,24 +385,15 @@ export function NfcFlowWidget() {
                   }}
                 >
                   <div className="mb-1.5 flex justify-between" style={{ color: 'var(--text-muted)' }}>
-                    <span>PAYLOAD SUMMARY</span>
-                    <span>₹{totalAmount > 0 ? totalAmount : 125}</span>
+                    <span>BILL</span>
+                    <span>₹{orderTotal}</span>
                   </div>
-                  {selectedItems.length > 0 ? (
-                    selectedItems.map((item) => (
-                      <div key={item.id} className="flex justify-between py-0.5">
-                        <span>
-                          {cart[item.id]}× {item.name}
-                        </span>
-                        <span>₹{item.price * (cart[item.id] ?? 0)}</span>
-                      </div>
-                    ))
-                  ) : (
-                    <div className="flex justify-between py-0.5">
-                      <span>1× Filter Coffee + 1× Masala Dosa</span>
-                      <span>₹125</span>
+                  {orderedItems.map((item) => (
+                    <div key={item.id} className="flex justify-between py-0.5">
+                      <span>{item.name}</span>
+                      <span>₹{item.price}</span>
                     </div>
-                  )}
+                  ))}
                 </div>
               </div>
             </motion.div>
@@ -447,7 +422,7 @@ export function NfcFlowWidget() {
                       className="font-mono text-xs font-medium tracking-[0.06em]"
                       style={{ color: 'var(--text-primary)' }}
                     >
-                      KOT #204 · TABLE 07
+                      TABLE {orderTable}
                     </span>
                   </div>
 
@@ -459,23 +434,14 @@ export function NfcFlowWidget() {
                       color: 'var(--accent-gold)',
                     }}
                   >
-                    STATUS: PREPARING
+                    PENDING
                   </span>
                 </div>
 
                 <div className="mt-3 space-y-1.5">
-                  {(selectedItems.length > 0
-                    ? selectedItems.map((item) => ({
-                        id: item.id,
-                        label: `${cart[item.id]}× ${item.name}`,
-                      }))
-                    : [
-                        { id: 'fc', label: '1× Filter Coffee' },
-                        { id: 'md', label: '1× Masala Dosa' },
-                      ]
-                  ).map((line) => (
+                  {orderedItems.map((item) => (
                     <div
-                      key={line.id}
+                      key={item.id}
                       className="flex items-center justify-between rounded-sm border px-3 py-1.5 font-mono text-[11px]"
                       style={{
                         backgroundColor: 'var(--bg-canvas)',
@@ -483,8 +449,8 @@ export function NfcFlowWidget() {
                         color: 'var(--text-primary)',
                       }}
                     >
-                      <span>{line.label}</span>
-                      <span style={{ color: 'var(--accent-ink)' }}>QUEUED</span>
+                      <span>{item.name}</span>
+                      <span style={{ color: 'var(--text-muted)' }}>₹{item.price}</span>
                     </div>
                   ))}
                 </div>
@@ -493,7 +459,7 @@ export function NfcFlowWidget() {
                   className="mt-3 font-mono text-[10px]"
                   style={{ color: 'var(--text-muted)' }}
                 >
-                  Live Firestore listener renders ticket automatically without manual verbal relay.
+                  Staff move it to Cooking, then Ready to Serve. The customer&rsquo;s page shows the same status.
                 </div>
               </div>
             </motion.div>
